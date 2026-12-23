@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="Logo.png" alt="WaveChord Logo — Hi-Res YouTube Music Client & Tactile Hardware Decks" width="144" />
+<img src="Logo.png" alt="WaveChord Logo — Hi-Res Music Client & Tactile Hardware Decks" width="144" />
 
 # WaveChord
 
@@ -12,19 +12,19 @@ Ad-free, lossless Hi-Res music streaming for **Android**, **Android TV**, **Wear
 
 <br/>
 
-[![Official Website](https://img.shields.io/badge/Official_Website-WaveChord-6366F1?style=for-the-badge&logo=googlechrome&logoColor=white)](https://smitronix.github.io/wavechord-releases/)
+[![Official Website](https://img.shields.io/badge/Official_Website-WaveChord-D97706?style=for-the-badge&logo=googlechrome&logoColor=white)](https://smitronix.github.io/wavechord-releases/)
 [![Latest Release](https://img.shields.io/github/v/release/SmitroniX/wavechord-releases?style=for-the-badge&labelColor=0d1117)](https://github.com/SmitroniX/wavechord-releases/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/SmitroniX/wavechord-releases/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SmitroniX/wavechord-releases/releases)
-[![License](https://img.shields.io/github/license/SmitroniX/wavechord-releases?style=for-the-badge&labelColor=0d1117)](LICENSE)
+[![License](https://img.shields.io/badge/License-Proprietary_All_Rights_Reserved-1F2937?style=for-the-badge)](LICENSE)
 
 <br/>
 
-[**Official Website**](https://smitronix.github.io/wavechord-releases/) · [**Download Latest**](https://github.com/SmitroniX/wavechord-releases/releases/latest) · [**All Releases**](https://github.com/SmitroniX/wavechord-releases/releases) · [**Platforms**](#download) · [**License & Attributions**](#license--attributions)
+[**Official Website**](https://smitronix.github.io/wavechord-releases/) · [**Download Latest**](https://github.com/SmitroniX/wavechord-releases/releases/latest) · [**All Releases**](https://github.com/SmitroniX/wavechord-releases/releases) · [**Platforms**](#download) · [**License**](#license)
 
 </div>
 
 > [!IMPORTANT]
-> WaveChord is maintained by **SmitroniX** and is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
+> WaveChord is developed and owned exclusively by **Asmit Jogdand (SmitroniX)**. Not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
 
 ---
 
@@ -63,10 +63,8 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 
 ---
 
-## License & Attributions
+## License
 
-WaveChord is distributed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
+Copyright © 2026 **Asmit Jogdand (SmitroniX)**. **All Rights Reserved.**
 
-WaveChord builds upon open-source projects including **OpenChord**, **BitChord** (`GPLv3`), **OpenDeck** (`GPL-3.0-or-later`), and **Mochy-Music** (`GPL-3.0-or-later`). Full font and deck appearance attributions are preserved in [OPENDECK_ATTRIBUTIONS.md](OPENDECK_ATTRIBUTIONS.md).
-
-Corresponding source code is available under GPL-3.0 upon request to **SmitroniX** (`https://github.com/SmitroniX`).
+WaveChord is proprietary software. Official binaries are provided free of charge for personal, non-commercial use only. See [LICENSE](LICENSE) for full terms and restrictions.
