@@ -48,16 +48,16 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 
 | Platform / Architecture | Asset Filename | Notes |
 | --- | --- | --- |
-| **Android (`arm64-v8a`)** | `WaveChord-v1.0.0_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
-| **Android (Universal)** | `WaveChord-v1.0.0.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
-| **Android (`armeabi-v7a`)** | `WaveChord-v1.0.0_armeabi-v7a.apk` | Older 32-bit Android phones |
-| **Android TV** | `WaveChordTV-v1.0.0.apk` | Leanback TV interface |
-| **Wear OS** | `WaveChordWear-v1.0.0.apk` | Also bundled inside the Phone app Settings |
-| **Windows (`x64` Setup)** | `WaveChord-v1.0.0-windows-x64-setup.exe` | Installer (bundles JRE, JavaFX, and `mpv`) |
-| **Windows (`x64` Portable)** | `WaveChord-v1.0.0-windows-x64-portable.zip` | Extract and run `WaveChord.exe` (`mpv` included) |
-| **Linux (`x86_64` AppImage)** | `WaveChord-v1.0.0-linux-x86_64.AppImage` | Universal AppImage with bundled `mpv` |
-| **Linux (Debian / Ubuntu)** | `wavechord_1.0.0_amd64.deb` | Installs `/opt/wavechord` (depends on system `mpv`) |
-| **Automix ONNX Models** | `model_*.onnx` | Downloaded on demand by the app when Automix is enabled |
+| **Android (`arm64-v8a`)** | `WaveChord-v1.12.0_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
+| **Android (Universal)** | `WaveChord-v1.12.0.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
+| **Android (`armeabi-v7a`)** | `WaveChord-v1.12.0_armeabi-v7a.apk` | Older 32-bit Android phones |
+| **Android TV** | `WaveChordTV-v1.12.0.apk` | Leanback TV interface |
+| **Wear OS** | `WaveChordWear-v1.12.0.apk` | Also bundled inside the Phone app Settings |
+| **Windows (`x64` Setup)** | `WaveChord-v1.12.0-windows-x64-setup.exe` | Installer (bundles JRE, JavaFX, and `mpv`) |
+| **Windows (`x64` Portable)** | `WaveChord-v1.12.0-windows-x64-portable.zip` | Extract and run `WaveChord.exe` (`mpv` included) |
+| **Linux (`x86_64` AppImage)** | `WaveChord-v1.12.0-linux-x86_64.AppImage` | Universal AppImage with bundled `mpv` |
+| **Linux (Debian / Ubuntu)** | `wavechord_1.12.0_amd64.deb` | Installs `/opt/wavechord` (depends on system `mpv`) |
+| **Automix & Karaoke ONNX Models** | `model_*.onnx` | Downloaded on demand by the app for Automix & Karaoke |
 
 > On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository automatically.
 

@@ -1,4 +1,4 @@
-/* WaveChord v1.0.0 Showcase Runtime — Audify-Matched Motion & Interactions */
+/* WaveChord v1.12.0 Showcase Runtime — Audify-Matched Motion & Interactions */
 
 (function () {
   "use strict";

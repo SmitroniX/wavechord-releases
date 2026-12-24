@@ -1,10 +1,10 @@
-/* WaveChord v1.0.0 Showcase Data — Cover-Driven Adaptive Theme System */
+/* WaveChord v1.12.0 Showcase Data — Cover-Driven Adaptive Theme System */
 
 window.WAVECHORD_DATA = {
   repo: "SmitroniX/wavechord-releases",
-  version: "v1.0.0",
+  version: "v1.12.0",
   siteUrl: "https://smitronix.github.io/wavechord-releases/",
-  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.0.0/",
+  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/",
 
   tracks: [
     {
@@ -155,63 +155,55 @@ window.WAVECHORD_DATA = {
     {
       id: "android",
       name: "Android",
-      badge: "v1.0.0 · APK",
-      desc: "Flagship mobile client with native C++ Oboe USB exclusive DAC, Mochy Customise Studio, 16 decks, Floating Lyrics, and Shazam song recognition.",
+      badge: "v1.12.0 · APK",
+      desc: "Flagship mobile client with native C++ Oboe USB exclusive DAC, WaveChord Connect, Karaoke ONNX, 16 decks, Floating Lyrics, and song recognition.",
       cta: "Download APK (arm64-v8a)",
-      file: "WaveChord-v1.0.0_arm64-v8a.apk",
+      file: "WaveChord-v1.12.0_arm64-v8a.apk",
       meta: "Universal & armeabi-v7a also attached"
     },
     {
       id: "tv",
       name: "Android TV & Google TV",
-      badge: "v1.0.0 · Leanback",
-      desc: "Ten-foot living room Leanback interface with full D-pad navigation, word-synced stage lyrics, and remote playback handoff.",
+      badge: "v1.12.0 · Leanback",
+      desc: "Ten-foot living room Leanback interface with full D-pad navigation, QR phone sign-in & remote control, and word-synced stage lyrics.",
       cta: "Download TV APK",
-      file: "WaveChordTV-v1.0.0.apk",
-      meta: "WaveChordTV-v1.0.0.apk"
+      file: "WaveChordTV-v1.12.0.apk",
+      meta: "WaveChordTV-v1.12.0.apk"
     },
     {
       id: "desktop",
       name: "Windows & Linux Desktop",
-      badge: "v1.0.0 · mpv + EQ",
-      desc: "Native Compose Desktop with bundled mpv IPC, 10-band Audio Lab lavfi DSP, SMTC/MPRIS2 media keys, Floating Lyrics, and Discord RPC.",
+      badge: "v1.12.0 · mpv + EQ",
+      desc: "Native Compose Desktop with WaveChord Connect handoff, Last.fm/ListenBrainz/Resonance scrobbling, bundled mpv IPC, and Audio Lab lavfi DSP.",
       cta: "Download Windows .exe",
-      file: "WaveChord-v1.0.0-windows-x64-setup.exe",
+      file: "WaveChord-v1.12.0-windows-x64-setup.exe",
       meta: "Portable .zip, Linux AppImage & .deb available"
     },
     {
       id: "wear",
       name: "Wear OS",
-      badge: "v1.0.0 · Watch",
+      badge: "v1.12.0 · Watch",
       desc: "Standalone & phone-synced watch companion to control your queue, likes, and playback straight from your wrist.",
       cta: "Download Wear APK",
-      file: "WaveChordWear-v1.0.0.apk",
+      file: "WaveChordWear-v1.12.0.apk",
       meta: "Also bundled inside Phone app Settings"
     }
   ],
 
   fallbackReleases: [
     {
-      tag: "v1.0.0",
+      tag: "v1.12.0",
       date: "Latest Release",
-      name: "Home 3D Song Deck, One-Time Banner & Shazam Recognition",
-      notes: "Direct song switching in Android Home 3D stack, one-time sign-in banner, Metrolist-style Song & Voice Recognition, and desktop stability fixes.",
-      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.0.0",
+      name: "WaveChord Connect, Karaoke ONNX & Complete Login Overhaul",
+      notes: "Encrypted Phone ↔ PC Connect, native device Google account picker, all-service login fixes (YouTube, Last.fm, ListenBrainz, Resonance, Discord, Spotify, Apple Music), Karaoke SCNet ONNX, Speed Dial, Simple Glassy theme, and Android Auto 4-tab rebuild.",
+      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.12.0",
       latest: true
     },
     {
       tag: "v1.0.0",
-      date: "Feature Release",
-      name: "Mochy Audio Lab, JS & Source Modules & Floating Lyrics",
-      notes: "Added full Audio Lab DSP studio, Monochrome / Apple Music / JioSaavn source modules, Desktop & Android Floating Lyrics, and 16 redesigned player decks.",
-      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.0.0",
-      latest: false
-    },
-    {
-      tag: "v1.0.0",
-      date: "Desktop Release",
-      name: "Streamlined Windows & Linux Packaging",
-      notes: "Streamlined release artifacts (.exe Setup, Portable .zip, Linux AppImage & .deb, Phone/TV/Wear APKs), redesigned Settings, and instant startup.",
+      date: "Initial Release",
+      name: "Initial Official WaveChord Release",
+      notes: "Cross-platform Hi-Res music player by SmitroniX with Audio Lab DSP, 16 tactile & modern decks, floating lyrics, and bit-perfect USB DAC output.",
       url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.0.0",
       latest: false
     }
