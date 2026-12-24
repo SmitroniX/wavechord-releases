@@ -474,19 +474,34 @@
   }
 
   /* ── Section 6, 7, 8, 11 Builders ─────────────────────────── */
-  function buildPlatforms(assetsMap, tag) {
+  function platformDownloadCount(platformId, assets) {
+    if (!Array.isArray(assets)) return null;
+    const match = (name) => {
+      const n = name.toLowerCase();
+      if (platformId === "android") return n.endsWith(".apk") && !n.includes("tv-") && !n.includes("wear-");
+      if (platformId === "tv") return n.endsWith(".apk") && n.includes("tv-");
+      if (platformId === "wear") return n.endsWith(".apk") && n.includes("wear-");
+      if (platformId === "desktop") return n.endsWith(".exe") || n.endsWith(".zip") || n.endsWith(".appimage") || n.endsWith(".deb");
+      return false;
+    };
+    return assets.reduce((sum, a) => sum + (match(a.name || "") ? (a.download_count || 0) : 0), 0);
+  }
+
+  function buildPlatforms(assetsMap, tag, latestAssets) {
     const grid = $("platformsGrid");
     if (!grid) return;
     const base = `https://github.com/${DATA.repo}/releases/download/${tag || DATA.version}/`;
     grid.innerHTML = DATA.platforms.map((p, idx) => {
       const resolvedName = tag ? p.file.replace(DATA.version, tag).replace(DATA.version.replace(/^v/, ""), tag.replace(/^v/, "")) : p.file;
       const href = (assetsMap && (assetsMap[resolvedName] || assetsMap[p.file])) || (base + resolvedName);
+      const count = platformDownloadCount(p.id, latestAssets);
+      const countLabel = typeof count === "number" ? ` · ${count.toLocaleString()} dl` : "";
       return `
         <article class="platform">
           <div>
             <div class="platform-head">
               <div class="p-ico mono">0${idx + 1}</div>
-              <span class="platform-badge mono">${p.badge}</span>
+              <span class="platform-badge mono">${p.badge}${countLabel}</span>
             </div>
             <h3 style="margin:14px 0 8px">${p.name}</h3>
             <p>${p.desc}</p>
@@ -523,6 +538,7 @@
         <div class="ver">
           <span class="mono">${r.tag}</span>
           ${r.latest ? '<span class="new mono">Latest</span>' : ""}
+          ${typeof r.downloads === "number" ? `<span class="mono" style="font-size:11px;color:var(--muted)">${r.downloads.toLocaleString()} dl</span>` : ""}
         </div>
         <div>
           <strong>${r.name}</strong>
@@ -548,28 +564,40 @@
         if ($("navStarCount") && typeof repo.stargazers_count === "number") {
           $("navStarCount").textContent = repo.stargazers_count.toLocaleString();
         }
-        if ($("calCount") && typeof repo.stargazers_count === "number") {
-          $("calCount").textContent = repo.stargazers_count.toLocaleString() + " ★";
-        }
       }
 
-      const relRes = await fetch(`https://api.github.com/repos/${DATA.repo}/releases?per_page=6`);
+      const relRes = await fetch(`https://api.github.com/repos/${DATA.repo}/releases?per_page=100`);
       if (relRes.ok) {
         const rels = await relRes.json();
         if (Array.isArray(rels) && rels.length) {
+          const totalDownloads = rels.reduce(
+            (sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
+            0
+          );
+          const formattedTotal = totalDownloads.toLocaleString();
+          if ($("heroDownloadsBadge")) {
+            $("heroDownloadsBadge").textContent = `${formattedTotal} download${totalDownloads === 1 ? "" : "s"}`;
+          }
+          if ($("calCount")) $("calCount").textContent = formattedTotal;
+          if ($("calNote")) $("calNote").textContent = `Total downloads across ${rels.length} release${rels.length === 1 ? "" : "s"} · ${DATA.repo}`;
+
           const latest = rels[0];
+          const latestAssets = latest.assets || [];
           const assetMap = {};
-          (latest.assets || []).forEach(a => { assetMap[a.name] = a.browser_download_url; });
+          latestAssets.forEach(a => { assetMap[a.name] = a.browser_download_url; });
           if ($("heroVerBadge")) $("heroVerBadge").textContent = latest.tag_name;
-          buildPlatforms(assetMap, latest.tag_name);
-          renderReleases(rels.map((r, i) => ({
+          buildPlatforms(assetMap, latest.tag_name, latestAssets);
+          renderReleases(rels.slice(0, 6).map((r, i) => ({
             tag: r.tag_name,
             name: r.name || r.tag_name,
+            downloads: (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
             notes: (r.body || "View release changelog on GitHub.").replace(/[#*`]/g, "").slice(0, 150) + "…",
             url: r.html_url,
             latest: i === 0
           })));
-          if ($("relIntro")) $("relIntro").textContent = `${rels.length} recent builds straight from GitHub Releases.`;
+          if ($("relIntro")) {
+            $("relIntro").textContent = `${rels.length} published release${rels.length === 1 ? "" : "s"} · ${formattedTotal} total downloads from GitHub Releases.`;
+          }
         }
       }
     } catch (_) {
