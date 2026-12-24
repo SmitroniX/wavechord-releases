@@ -8,7 +8,7 @@
 
 ### Hi-Res YouTube Music Client, Desktop Player & Tactile Hardware Decks
 
-Ad-free, lossless Hi-Res music streaming for **Android**, **Android TV**, **Wear OS**, **Windows**, and **Linux** — featuring **bit-perfect USB DAC** output, the **Audio Lab DSP/EQ** studio, **9 tactile hardware decks**, **7 modern player styles**, **word-synced & floating lyrics**, and built-in **song recognition**.
+Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)**, **macOS**, **Windows**, **Linux**, **Android TV**, and **Wear OS** — featuring **Lock Screen Player**, **Smart Track Buffering**, **bit-perfect USB DAC** output, the **Audio Lab DSP/EQ** studio, **16 decks**, **10-style Automix**, and **Karaoke ONNX**.
 
 <br/>
 
@@ -48,16 +48,20 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 
 | Platform / Architecture | Asset Filename | Notes |
 | --- | --- | --- |
-| **Android (`arm64-v8a`)** | `WaveChord-v1.12.0_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
-| **Android (Universal)** | `WaveChord-v1.12.0.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
-| **Android (`armeabi-v7a`)** | `WaveChord-v1.12.0_armeabi-v7a.apk` | Older 32-bit Android phones |
-| **Android TV** | `WaveChordTV-v1.12.0.apk` | Leanback TV interface |
-| **Wear OS** | `WaveChordWear-v1.12.0.apk` | Also bundled inside the Phone app Settings |
-| **Windows (`x64` Setup)** | `WaveChord-v1.12.0-windows-x64-setup.exe` | Installer (bundles JRE, JavaFX, and `mpv`) |
-| **Windows (`x64` Portable)** | `WaveChord-v1.12.0-windows-x64-portable.zip` | Extract and run `WaveChord.exe` (`mpv` included) |
-| **Linux (`x86_64` AppImage)** | `WaveChord-v1.12.0-linux-x86_64.AppImage` | Universal AppImage with bundled `mpv` |
-| **Linux (Debian / Ubuntu)** | `wavechord_1.12.0_amd64.deb` | Installs `/opt/wavechord` (depends on system `mpv`) |
+| **Android (`arm64-v8a`)** | `WaveChord-v1.13.0_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
+| **Android (Universal)** | `WaveChord-v1.13.0.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
+| **Android (`armeabi-v7a`)** | `WaveChord-v1.13.0_armeabi-v7a.apk` | Older 32-bit Android phones |
+| **Android (`x86_64`)** | `WaveChord-v1.13.0_x86_64.apk` | Chromebooks, emulators & x86 tablets |
+| **Android TV** | `WaveChordTV-v1.13.0.apk` | Leanback TV interface |
+| **Wear OS** | `WaveChordWear-v1.13.0.apk` | Also bundled inside the Phone app Settings |
+| **iOS / iPadOS** | `WaveChord-1.13.0-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
+| **macOS (Apple Silicon)** | `WaveChord-1.13.0-mac-arm64.dmg` | M1/M2/M3/M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **macOS (Intel)** | `WaveChord-1.13.0-mac-x64.dmg` | Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **Windows (`x64`)** | `WaveChord-1.13.0-win-x64.exe` | NSIS installer with WASAPI Exclusive Bit-Perfect audio |
+| **Linux (AppImage)** | `WaveChord-1.13.0-linux-x86_64.AppImage` | Portable universal Linux build |
+| **Linux (Debian / Ubuntu)** | `WaveChord-1.13.0-linux-amd64.deb` | `.deb` package installer |
 | **Automix & Karaoke ONNX Models** | `model_*.onnx` | Downloaded on demand by the app for Automix & Karaoke |
+| **Checksums** | `SHA256SUMS.txt` | SHA-256 verification checksums for every release file |
 
 > On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository automatically.
 

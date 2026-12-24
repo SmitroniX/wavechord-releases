@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WaveChord — Hi-Res Music App for Android, TV, Wear OS &amp; Desktop</title>
-  <meta name="description" content="WaveChord is an ad-free Hi-Res music player for Android, Android TV, Wear OS, Windows, and Linux by SmitroniX. Featuring bit-perfect USB DAC, 16 player decks, Audio Lab EQ, synced floating lyrics, and song recognition." />
-  <meta name="keywords" content="WaveChord, Hi-Res YouTube Music client, Android FLAC player, bit-perfect USB DAC, synced lyrics app, Floating Lyrics, Audio Lab EQ, Retro Hardware Decks, Android TV music app, Wear OS, Windows Linux desktop" />
+  <title>WaveChord — Hi-Res Music App for Android, iOS, macOS, Windows, Linux, TV &amp; Wear OS</title>
+  <meta name="description" content="WaveChord is an ad-free Hi-Res music player for Android, iOS/iPadOS, macOS, Windows, Linux, Android TV, and Wear OS by SmitroniX. Featuring Lock Screen Player, Smart Track Buffering, bit-perfect USB DAC, 16 player decks, Audio Lab EQ, and synced floating lyrics." />
+  <meta name="keywords" content="WaveChord, Hi-Res YouTube Music client, Android FLAC player, iOS IPA music app, macOS DMG music player, bit-perfect USB DAC, synced lyrics app, Floating Lyrics, Audio Lab EQ, Android TV music app, Wear OS, Windows Linux desktop" />
   <meta name="author" content="WaveChord Contributors" />
   <meta name="theme-color" content="#E5483A" id="metaThemeColor" />
 
@@ -46,8 +46,8 @@
         "@type": "SoftwareApplication",
         "name": "WaveChord",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Android, Android TV, Wear OS, Windows, Linux",
-        "softwareVersion": "1.12.0",
+        "operatingSystem": "Android, iOS, iPadOS, macOS, Windows, Linux, Android TV, Wear OS",
+        "softwareVersion": "1.13.0",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -55,9 +55,9 @@
           "priceCurrency": "USD"
         },
         "url": "https://smitronix.github.io/wavechord-releases/",
-        "downloadUrl": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0_arm64-v8a.apk",
+        "downloadUrl": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-v1.13.0_arm64-v8a.apk",
         "image": "https://smitronix.github.io/wavechord-releases/assets/og-preview.png",
-        "description": "Hi-Res YouTube Music client & local FLAC player for Android, Android TV, Wear OS, Windows, and Linux."
+        "description": "Hi-Res YouTube Music client & local FLAC player for Android, iOS/iPadOS, macOS, Windows, Linux, Android TV, and Wear OS."
       },
       {
         "@type": "FAQPage",
@@ -72,18 +72,18 @@
           },
           {
             "@type": "Question",
-            "name": "Which Android devices and companion platforms are supported?",
+            "name": "Which platforms does WaveChord support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "WaveChord supports Android phones and tablets (arm64-v8a, Universal, armeabi-v7a), Android TV, Wear OS, Windows x64 (.exe and portable .zip), and Linux x86_64 (AppImage and .deb)."
+              "text": "WaveChord supports 7 platforms: Android phones and tablets (arm64-v8a, Universal, armeabi-v7a, x86_64), iPhone & iPad (iOS/iPadOS .ipa), macOS (Apple Silicon & Intel .dmg), Windows x64 (.exe), Linux x86_64 (AppImage and .deb), Android TV, and Wear OS."
             }
           },
           {
             "@type": "Question",
-            "name": "Does WaveChord support lossless FLAC playback and bit-perfect USB DAC output?",
+            "name": "Does WaveChord support Lock Screen Player, Smart Track Buffering, and bit-perfect DAC output?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Android supports bit-perfect USB exclusive DAC output via native C++ Oboe audio, lossless FLAC/ALAC playback from configured modules (Monochrome, Apple Music, JioSaavn) or local/NAS libraries, plus Audio Lab DSP."
+              "text": "Yes. Android adds a dedicated Lock Screen Player over the keyguard, DASH-aware Smart Track Buffering for drop-free playback, Karaoke Vocals-Only fallback on Open-Unmix, and bit-perfect USB exclusive DAC output via native C++ Oboe audio. Windows adds WASAPI Exclusive Bit-Perfect audio."
             }
           },
           {
@@ -125,7 +125,7 @@
           <span>Star</span>
           <span class="mono" id="navStarCount">★</span>
         </a>
-        <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0_arm64-v8a.apk" class="btn btn-small dl" download>Android</a>
+        <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-v1.13.0_arm64-v8a.apk" class="btn btn-small dl" download>Android</a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -152,8 +152,8 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="badge fade-in" style="--d:.05s">
-              <b id="heroVerBadge">v1.12.0</b>
-              <span>Android · TV · Wear OS · Windows · Linux</span>
+              <b id="heroVerBadge">v1.13.0</b>
+              <span>Android · iOS · macOS · Windows · Linux · TV · Wear OS</span>
             </div>
 
             <h1>
@@ -163,14 +163,15 @@
             </h1>
 
             <p class="lede fade-in" style="--d:.35s">
-              WaveChord streams YouTube Music and lossless FLAC across Android, Android TV, Wear OS, Windows, and Linux — with bit-perfect USB DAC audio, Audio Lab DSP, word-synced floating lyrics, and 16 hardware &amp; modern player decks.
+              WaveChord streams YouTube Music and lossless FLAC across Android, iPhone &amp; iPad, macOS, Windows, Linux, Android TV, and Wear OS — with Lock Screen Player, Smart Track Buffering, bit-perfect DAC audio, 10-style Automix, and 16 decks.
             </p>
 
             <div class="ctas fade-in" style="--d:.45s">
-              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0_arm64-v8a.apk" class="btn btn-ink" id="heroApkBtn" download>Download for Android</a>
-              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0-windows-x64-setup.exe" class="btn btn-soft" download>Windows .exe</a>
-              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0-linux-x86_64.AppImage" class="btn btn-soft" download>Linux AppImage</a>
-              <a href="#everywhere" class="btn btn-soft">TV &amp; Wear OS</a>
+              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-v1.13.0_arm64-v8a.apk" class="btn btn-ink" id="heroApkBtn" download>Android APK</a>
+              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-ios.ipa" class="btn btn-soft" download>iOS IPA</a>
+              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-mac-arm64.dmg" class="btn btn-soft" download>macOS DMG</a>
+              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-win-x64.exe" class="btn btn-soft" download>Windows .exe</a>
+              <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-linux-x86_64.AppImage" class="btn btn-soft" download>Linux AppImage</a>
             </div>
 
             <div class="fine fade-in" style="--d:.55s">
@@ -239,20 +240,22 @@
     <div class="ticker t-night" aria-label="WaveChord capabilities">
       <div class="ticker-track">
         <ul class="ticker-list">
+          <li><b>7</b><span>platforms (Android · iOS · macOS · Win · Linux · TV · Wear)</span></li>
           <li><b>16</b><span>player layouts (9 hardware + 7 modern)</span></li>
-          <li><b>42</b><span>verified .deckskin colorways</span></li>
+          <li><b>10-style</b><span>Automix + Karaoke ONNX stems</span></li>
           <li><b>10-band</b><span>+ parametric AutoEQ DSP</span></li>
-          <li><b>10+</b><span>word-synced lyrics providers</span></li>
-          <li><b>32-bit</b><span>bit-perfect USB DAC output</span></li>
-          <li><b>0</b><span>ads or required subscriptions</span></li>
+          <li><b>32-bit</b><span>USB &amp; WASAPI bit-perfect DAC</span></li>
+          <li><b>22</b><span>languages incl. Persian &amp; Swedish</span></li>
+          <li><b>0</b><span>ads or telemetry</span></li>
         </ul>
         <ul class="ticker-list" aria-hidden="true">
+          <li><b>7</b><span>platforms (Android · iOS · macOS · Win · Linux · TV · Wear)</span></li>
           <li><b>16</b><span>player layouts (9 hardware + 7 modern)</span></li>
-          <li><b>42</b><span>verified .deckskin colorways</span></li>
+          <li><b>10-style</b><span>Automix + Karaoke ONNX stems</span></li>
           <li><b>10-band</b><span>+ parametric AutoEQ DSP</span></li>
-          <li><b>10+</b><span>word-synced lyrics providers</span></li>
-          <li><b>32-bit</b><span>bit-perfect USB DAC output</span></li>
-          <li><b>0</b><span>ads or required subscriptions</span></li>
+          <li><b>32-bit</b><span>USB &amp; WASAPI bit-perfect DAC</span></li>
+          <li><b>22</b><span>languages incl. Persian &amp; Swedish</span></li>
+          <li><b>0</b><span>ads or telemetry</span></li>
         </ul>
       </div>
     </div>
@@ -307,12 +310,12 @@
             <div class="well tracks" id="sourceList"></div>
           </article>
 
-          <!-- Feature 3: Bit-Perfect USB DAC & Instant Start -->
+          <!-- Feature 3: Bit-Perfect USB DAC & Smart Track Buffering -->
           <article class="feat f-quality">
             <div class="feat-copy">
-              <h3>Bit-perfect USB exclusive audio</h3>
+              <h3>Bit-perfect DAC &amp; Smart Track Buffering</h3>
               <p>
-                Bypasses Android resampling through native C++ Oboe audio so DACs lock at your track's exact sample rate with zero gaps.
+                Bypasses Android resampling via native C++ Oboe audio and Windows WASAPI Exclusive mode. Optional DASH-aware Smart Track Buffering keeps music playing seamlessly across drops and seeks.
               </p>
             </div>
             <div class="well qual">
@@ -349,12 +352,12 @@
             </div>
           </article>
 
-          <!-- Feature 5: Audio Lab EQ + Crossfade -->
+          <!-- Feature 5: Audio Lab EQ, 10-Style Automix & Karaoke ONNX -->
           <article class="feat f-sound">
             <div class="feat-copy">
-              <h3>Audio Lab EQ &amp; true crossfade</h3>
+              <h3>Audio Lab EQ, 10-style Automix &amp; Karaoke</h3>
               <p>
-                Drag any frequency band (-12 to +12 dB), load AutoEQ headphone profiles, or shape gapless equal-power transitions up to 12 seconds.
+                Drag any frequency band (-12 to +12 dB), load AutoEQ profiles, enjoy 10-style beat-matched Automix, and run on-device Karaoke with 4-stem SCNet or Open-Unmix vocals-only fallback.
               </p>
               <div class="pills" id="eqPresetPills">
                 <button class="pill" data-eq="flat">Flat</button>
@@ -428,20 +431,21 @@
                 <h4 class="mono">Plays on</h4>
                 <ul class="also-list">
                   <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Android Phone &amp; Tablet</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Android TV &amp; Google TV</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Wear OS Companion</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Windows (.exe &amp; Portable)</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Linux (AppImage &amp; .deb)</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>iPhone &amp; iPad (iOS IPA)</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>macOS (Apple Silicon &amp; Intel)</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Windows &amp; Linux Desktop</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Android TV &amp; Wear OS</li>
                 </ul>
               </div>
               <div>
                 <h4 class="mono">Also inside</h4>
                 <ul class="also-list">
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>8 Progress Bar Styles</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>42 .deckskin.json Themes</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Spotify &amp; YTM Sync</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Discord RPC &amp; Last.fm</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Local &amp; Replay Stats</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Lock Screen Player &amp; Canvas</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Smart Track Buffering (DASH)</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Karaoke ONNX &amp; Vocals Fallback</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WaveChord Connect (Phone ↔ PC/Mac)</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Keychain Last.fm / ListenBrainz / Resonance</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>42 .deckskin.json Themes &amp; 22 Locales</li>
                 </ul>
               </div>
             </div>
@@ -491,9 +495,9 @@
     <section class="block t-night" id="everywhere">
       <div class="wrap">
         <div class="head split">
-          <h2>Phone, TV, desktop or Wear OS.</h2>
+          <h2>7 platforms. One release hub.</h2>
           <p>
-            One player, the same word-synced lyrics, source modules, and Audio Lab DSP wherever you listen — crafted by SmitroniX.
+            Android, iPhone &amp; iPad, macOS, Windows, Linux, Android TV, and Wear OS — crafted by SmitroniX.
           </p>
         </div>
         <div class="platforms" id="platformsGrid"></div>
@@ -506,7 +510,7 @@
         <div class="head split">
           <div class="head-stack">
             <h2>Shipped with care.</h2>
-            <p>Live download totals across Android, Android TV, Wear OS, Windows, and Linux.</p>
+            <p>Live download totals across Android, iOS, macOS, Windows, Linux, Android TV, and Wear OS.</p>
           </div>
           <div class="cal-top">
             <div class="cal-count" id="calCount">62</div>
@@ -549,37 +553,38 @@
           <li class="step">
             <div class="n">1</div>
             <h3>Grab the build</h3>
-            <p>Download <code>WaveChord-v1.12.0_arm64-v8a.apk</code> for modern Android phones, or pick Windows <code>.exe</code> / Linux <code>AppImage</code>.</p>
+            <p>Download <code>WaveChord-v1.13.0_arm64-v8a.apk</code> (Android), <code>WaveChord-1.13.0-ios.ipa</code> (iPhone/iPad), <code>.dmg</code> (Mac), <code>.exe</code> (Windows), or <code>AppImage</code>/<code>.deb</code> (Linux).</p>
           </li>
           <li class="step">
             <div class="n">2</div>
             <h3>Install cleanly</h3>
-            <p>On Android, allow installing unknown apps once when prompted. On Linux AppImage, run <code>chmod +x</code> and launch.</p>
+            <p>Android: allow unknown apps once. iOS: sideload with <strong>AltStore</strong>, <strong>SideStore</strong>, <strong>Sideloadly</strong>, or <strong>TrollStore</strong>. macOS: if Gatekeeper warns, run <code>xattr -cr /Applications/WaveChord.app</code>.</p>
           </li>
           <li class="step">
             <div class="n">3</div>
-            <h3>Pick your deck</h3>
-            <p>Press play immediately, or open Appearance to customize 16 decks, 8 progress styles, and Audio Lab EQ.</p>
+            <h3>Press play</h3>
+            <p>Enable Lock Screen Player &amp; Smart Track Buffering on Android, or enjoy 10-style Automix and keychain-secured scrobbling on Desktop &amp; Apple devices.</p>
           </li>
         </ol>
 
         <div class="ctas install-cta">
-          <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0_arm64-v8a.apk" class="btn btn-ink" download>Download Android APK</a>
-          <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0.apk" class="btn btn-soft" download>Universal APK</a>
-          <a href="https://github.com/SmitroniX/wavechord-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-soft">All v1.12.0 Assets</a>
+          <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-v1.13.0_arm64-v8a.apk" class="btn btn-ink" download>Download Android APK</a>
+          <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-ios.ipa" class="btn btn-soft" download>iOS IPA</a>
+          <a href="https://github.com/SmitroniX/wavechord-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-soft">All v1.13.0 Assets</a>
         </div>
 
         <!-- Dark rounded inset card -->
         <div class="ios">
           <div>
-            <h2>Desktop &amp; living room ready.</h2>
+            <h2>Desktop &amp; Apple ready.</h2>
             <p>
-              Take the same Audio Lab presets, synced lyrics, and library across Windows (.exe installer &amp; portable .zip), Linux (AppImage &amp; .deb), Android TV, and Wear OS.
+              Run WaveChord natively on macOS (Apple Silicon &amp; Intel), Windows (WASAPI Exclusive Bit-Perfect audio), Linux (AppImage &amp; .deb), Android TV, and Wear OS.
             </p>
           </div>
           <div class="ctas" style="justify-content:flex-end">
-            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0-windows-x64-setup.exe" class="btn btn-tint" download>Windows Setup .exe</a>
-            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0-linux-x86_64.AppImage" class="btn btn-soft" download>Linux AppImage</a>
+            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-mac-arm64.dmg" class="btn btn-tint" download>macOS Apple Silicon</a>
+            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-win-x64.exe" class="btn btn-soft" download>Windows .exe</a>
+            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-1.13.0-linux-x86_64.AppImage" class="btn btn-soft" download>Linux AppImage</a>
           </div>
         </div>
       </div>
@@ -601,7 +606,7 @@
             </details>
             <details>
               <summary><span>Which Android APK should I install?</span><span class="plus"></span></summary>
-              <p>Most phones use <code>WaveChord-v1.12.0_arm64-v8a.apk</code> for native 64-bit C++ Oboe audio speed. Pick <code>WaveChord-v1.12.0.apk</code> (Universal) or <code>armeabi-v7a</code> if unsure.</p>
+              <p>Most phones use <code>WaveChord-v1.13.0_arm64-v8a.apk</code> for native 64-bit C++ Oboe audio speed. Pick <code>WaveChord-v1.13.0.apk</code> (Universal), <code>armeabi-v7a</code>, or <code>x86_64</code> for emulators/Chromebooks.</p>
             </details>
             <details>
               <summary><span>How do bit-perfect USB DAC and lossless modules work?</span><span class="plus"></span></summary>
@@ -612,8 +617,16 @@
               <p>Yes. Open Appearance on Now Playing or Customise Studio in Settings to pick from 16 layouts (9 hardware decks + 7 modern styles), 42 colorways, <code>.deckskin.json</code> imports, 8 progress bars, and Floating Lyrics.</p>
             </details>
             <details>
+              <summary><span>How do I install WaveChord on iPhone/iPad and macOS?</span><span class="plus"></span></summary>
+              <p>On iOS/iPadOS, download <code>WaveChord-1.13.0-ios.ipa</code> and sideload it with <strong>AltStore</strong>, <strong>SideStore</strong>, <strong>Sideloadly</strong>, or <strong>TrollStore</strong>. On macOS, open the Apple Silicon (<code>arm64</code>) or Intel (<code>x64</code>) <code>.dmg</code>, drag WaveChord to Applications, and if Gatekeeper warns, run <code>xattr -cr /Applications/WaveChord.app</code>.</p>
+            </details>
+            <details>
+              <summary><span>How do in-app updates work on Android?</span><span class="plus"></span></summary>
+              <p>WaveChord checks for a new release that already has the matching APK for your device's CPU, downloads it directly inside the app with SHA-256 verification, and launches the Android installer without redirecting you to GitHub.</p>
+            </details>
+            <details>
               <summary><span>Does WaveChord run on Windows, Linux, Android TV &amp; Wear OS?</span><span class="plus"></span></summary>
-              <p>Yes — native installers and packages for Windows, Linux, Android TV, and Wear OS are published alongside Android APKs on every release.</p>
+              <p>Yes — Windows x64 (<code>.exe</code> with WASAPI Exclusive Bit-Perfect audio), Linux x86_64 (<code>AppImage</code> and <code>.deb</code>), Android TV, and Wear OS are published alongside Android, iOS, and macOS in every unified release.</p>
             </details>
             <details>
               <summary><span>Who owns and maintains WaveChord?</span><span class="plus"></span></summary>
@@ -631,7 +644,7 @@
         <div class="outro-row">
           <p>Hi-Res music, crafted by SmitroniX.</p>
           <div class="ctas">
-            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/WaveChord-v1.12.0_arm64-v8a.apk" class="btn btn-tint" download>Download APK</a>
+            <a href="https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/WaveChord-v1.13.0_arm64-v8a.apk" class="btn btn-tint" download>Download APK</a>
             <a href="https://github.com/SmitroniX/wavechord-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-soft">All Releases</a>
           </div>
         </div>

@@ -1,10 +1,10 @@
-/* WaveChord v1.12.0 Showcase Data — Cover-Driven Adaptive Theme System */
+/* WaveChord v1.13.0 Showcase Data — Cover-Driven Adaptive Theme System */
 
 window.WAVECHORD_DATA = {
   repo: "SmitroniX/wavechord-releases",
-  version: "v1.12.0",
+  version: "v1.13.0",
   siteUrl: "https://smitronix.github.io/wavechord-releases/",
-  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.12.0/",
+  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.13.0/",
 
   tracks: [
     {
@@ -155,49 +155,84 @@ window.WAVECHORD_DATA = {
     {
       id: "android",
       name: "Android",
-      badge: "v1.12.0 · APK",
-      desc: "Flagship mobile client with native C++ Oboe USB exclusive DAC, WaveChord Connect, Karaoke ONNX, 16 decks, Floating Lyrics, and song recognition.",
+      badge: "v1.13.0 · APK",
+      desc: "Flagship mobile client with Lock Screen Player, Smart Track Buffering, Karaoke Vocals-Only Fallback, native C++ Oboe USB DAC, WaveChord Connect, 16 decks, and Floating Lyrics.",
       cta: "Download APK (arm64-v8a)",
-      file: "WaveChord-v1.12.0_arm64-v8a.apk",
-      meta: "Universal & armeabi-v7a also attached"
+      file: "WaveChord-v1.13.0_arm64-v8a.apk",
+      meta: "Universal, armeabi-v7a & x86_64 also attached"
+    },
+    {
+      id: "ios",
+      name: "iPhone & iPad (iOS)",
+      badge: "v1.13.0 · IPA",
+      desc: "Native Swift iOS/iPadOS shell with background audio, Lock Screen & Control Center controls, streaming HTTP Range proxy, and in-app sign-in + Paste Cookie.",
+      cta: "Download iOS IPA",
+      file: "WaveChord-1.13.0-ios.ipa",
+      meta: "AltStore · SideStore · Sideloadly · TrollStore"
+    },
+    {
+      id: "mac",
+      name: "macOS",
+      badge: "v1.13.0 · DMG",
+      desc: "Dedicated Electron desktop player for Apple Silicon (M1–M4) and Intel Macs with 10-style Automix, Karaoke ONNX, scrobbling, and WaveChord Connect.",
+      cta: "Download DMG (Apple Silicon)",
+      file: "WaveChord-1.13.0-mac-arm64.dmg",
+      meta: "Intel macOS .dmg also attached"
+    },
+    {
+      id: "windows",
+      name: "Windows",
+      badge: "v1.13.0 · EXE",
+      desc: "Windows x64 installer with native WASAPI Exclusive Bit-Perfect audio, 10-style Automix, Karaoke ONNX, OS-keychain Last.fm/ListenBrainz/Resonance scrobbling.",
+      cta: "Download Windows .exe",
+      file: "WaveChord-1.13.0-win-x64.exe",
+      meta: "WaveChord-1.13.0-win-x64.exe"
+    },
+    {
+      id: "linux",
+      name: "Linux",
+      badge: "v1.13.0 · AppImage / DEB",
+      desc: "Desktop player for Linux x86_64 with 10-style Automix, Karaoke ONNX, scrobbling, and WaveChord Connect discovery.",
+      cta: "Download AppImage",
+      file: "WaveChord-1.13.0-linux-x86_64.AppImage",
+      meta: "Debian/Ubuntu .deb also attached"
     },
     {
       id: "tv",
       name: "Android TV & Google TV",
-      badge: "v1.12.0 · Leanback",
+      badge: "v1.13.0 · Leanback",
       desc: "Ten-foot living room Leanback interface with full D-pad navigation, QR phone sign-in & remote control, and word-synced stage lyrics.",
       cta: "Download TV APK",
-      file: "WaveChordTV-v1.12.0.apk",
-      meta: "WaveChordTV-v1.12.0.apk"
-    },
-    {
-      id: "desktop",
-      name: "Windows & Linux Desktop",
-      badge: "v1.12.0 · mpv + EQ",
-      desc: "Native Compose Desktop with WaveChord Connect handoff, Last.fm/ListenBrainz/Resonance scrobbling, bundled mpv IPC, and Audio Lab lavfi DSP.",
-      cta: "Download Windows .exe",
-      file: "WaveChord-v1.12.0-windows-x64-setup.exe",
-      meta: "Portable .zip, Linux AppImage & .deb available"
+      file: "WaveChordTV-v1.13.0.apk",
+      meta: "WaveChordTV-v1.13.0.apk"
     },
     {
       id: "wear",
       name: "Wear OS",
-      badge: "v1.12.0 · Watch",
+      badge: "v1.13.0 · Watch",
       desc: "Standalone & phone-synced watch companion to control your queue, likes, and playback straight from your wrist.",
       cta: "Download Wear APK",
-      file: "WaveChordWear-v1.12.0.apk",
+      file: "WaveChordWear-v1.13.0.apk",
       meta: "Also bundled inside Phone app Settings"
     }
   ],
 
   fallbackReleases: [
     {
-      tag: "v1.12.0",
+      tag: "v1.13.0",
       date: "Latest Release",
+      name: "7-Platform Release: iOS, macOS, Lock Screen Player & Smart Buffering",
+      notes: "New iOS/iPadOS (.ipa) and macOS (arm64/x64 .dmg) apps, upgraded Electron PC player (Windows & Linux) with 10-style Automix & keychain scrobbling, Android Lock Screen Player, Smart Track Buffering, Karaoke Vocals-Only fallback, Connect fixes, Persian & Swedish locales, and Android x86_64 APK.",
+      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.13.0",
+      latest: true
+    },
+    {
+      tag: "v1.12.0",
+      date: "Previous Release",
       name: "WaveChord Connect, Karaoke ONNX & Complete Login Overhaul",
       notes: "Encrypted Phone ↔ PC Connect, native device Google account picker, all-service login fixes (YouTube, Last.fm, ListenBrainz, Resonance, Discord, Spotify, Apple Music), Karaoke SCNet ONNX, Speed Dial, Simple Glassy theme, and Android Auto 4-tab rebuild.",
       url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.12.0",
-      latest: true
+      latest: false
     },
     {
       tag: "v1.0.0",

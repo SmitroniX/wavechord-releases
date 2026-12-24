@@ -1,4 +1,4 @@
-/* WaveChord v1.12.0 Showcase Runtime — Audify-Matched Motion & Interactions */
+/* WaveChord v1.13.0 Showcase Runtime — Audify-Matched Motion & Interactions */
 
 (function () {
   "use strict";
@@ -479,9 +479,12 @@
     const match = (name) => {
       const n = name.toLowerCase();
       if (platformId === "android") return n.endsWith(".apk") && !n.includes("tv-") && !n.includes("wear-");
+      if (platformId === "ios") return n.endsWith(".ipa");
+      if (platformId === "mac") return n.endsWith(".dmg");
+      if (platformId === "windows") return n.endsWith(".exe") || n.endsWith(".zip");
+      if (platformId === "linux") return n.endsWith(".appimage") || n.endsWith(".deb");
       if (platformId === "tv") return n.endsWith(".apk") && n.includes("tv-");
       if (platformId === "wear") return n.endsWith(".apk") && n.includes("wear-");
-      if (platformId === "desktop") return n.endsWith(".exe") || n.endsWith(".zip") || n.endsWith(".appimage") || n.endsWith(".deb");
       return false;
     };
     return assets.reduce((sum, a) => sum + (match(a.name || "") ? (a.download_count || 0) : 0), 0);
@@ -581,11 +584,28 @@
           if ($("calCount")) $("calCount").textContent = formattedTotal;
           if ($("calNote")) $("calNote").textContent = `Total downloads across ${rels.length} release${rels.length === 1 ? "" : "s"} · ${DATA.repo}`;
 
-          const latest = rels[0];
+          const latest = rels.find(r => !r.draft && !r.prerelease && (r.assets || []).length > 0) || rels[0];
           const latestAssets = latest.assets || [];
           const assetMap = {};
           latestAssets.forEach(a => { assetMap[a.name] = a.browser_download_url; });
           if ($("heroVerBadge")) $("heroVerBadge").textContent = latest.tag_name;
+
+          // Update every direct-download button on the page to the real asset URL
+          const findUrl = (pred) => (latestAssets.find(a => a.state === "uploaded" && pred((a.name || "").toLowerCase())) || {}).browser_download_url;
+          const apkUrl = findUrl(n => n.endsWith("_arm64-v8a.apk") && !n.includes("tv-") && !n.includes("wear-")) || findUrl(n => n.endsWith(".apk") && !n.includes("tv-") && !n.includes("wear-"));
+          const ipaUrl = findUrl(n => n.endsWith(".ipa"));
+          const macUrl = findUrl(n => n.endsWith("-mac-arm64.dmg")) || findUrl(n => n.endsWith(".dmg"));
+          const winUrl = findUrl(n => n.endsWith("-win-x64.exe")) || findUrl(n => n.endsWith(".exe"));
+          const linUrl = findUrl(n => n.endsWith(".appimage"));
+          document.querySelectorAll("a[download]").forEach(el => {
+            const href = (el.getAttribute("href") || "").toLowerCase();
+            if (href.includes("arm64-v8a.apk") && apkUrl) el.setAttribute("href", apkUrl);
+            else if (href.endsWith(".ipa") && ipaUrl) el.setAttribute("href", ipaUrl);
+            else if (href.includes("mac-arm64.dmg") && macUrl) el.setAttribute("href", macUrl);
+            else if (href.endsWith(".exe") && winUrl) el.setAttribute("href", winUrl);
+            else if (href.endsWith(".appimage") && linUrl) el.setAttribute("href", linUrl);
+          });
+
           buildPlatforms(assetMap, latest.tag_name, latestAssets);
           renderReleases(rels.slice(0, 6).map((r, i) => ({
             tag: r.tag_name,
