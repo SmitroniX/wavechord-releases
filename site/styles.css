@@ -1338,6 +1338,19 @@ h3 {
   font-weight: 800;
 }
 
+.p-ico svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.btn .btn-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: block;
+}
+
 .platform-badge {
   font-size: 12px;
   color: var(--muted);
