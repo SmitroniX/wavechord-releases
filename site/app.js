@@ -501,14 +501,14 @@
     web: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
   };
 
-  function buildPlatforms(assetsMap, tag, latestAssets) {
+  function buildPlatforms(platformAssets, allAssets) {
     const grid = $("platformsGrid");
     if (!grid) return;
-    const base = `https://github.com/${DATA.repo}/releases/download/${tag || DATA.version}/`;
     grid.innerHTML = DATA.platforms.map((p, idx) => {
-      const resolvedName = tag ? p.file.replace(DATA.version, tag).replace(DATA.version.replace(/^v/, ""), tag.replace(/^v/, "")) : p.file;
-      const href = (assetsMap && (assetsMap[resolvedName] || assetsMap[p.file])) || (base + resolvedName);
-      const count = platformDownloadCount(p.id, latestAssets);
+      const resolved = platformAssets && platformAssets[p.id];
+      const href = resolved ? resolved.url : ((p.releaseBase || DATA.releaseBase) + p.file);
+      const badge = resolved ? `${resolved.tag} · ${p.badge.split(" · ").slice(1).join(" · ") || p.badge}` : p.badge;
+      const count = allAssets ? platformDownloadCount(p.id, allAssets) : undefined;
       const countLabel = typeof count === "number" ? ` · ${count.toLocaleString()} dl` : "";
       const ico = PLATFORM_ICONS[p.id] || `0${idx + 1}`;
       const btnIco = ico.replace("<svg ", '<svg class="btn-ico" width="16" height="16" ');
@@ -517,14 +517,14 @@
           <div>
             <div class="platform-head">
               <div class="p-ico" aria-hidden="true">${ico}</div>
-              <span class="platform-badge mono">${p.badge}${countLabel}</span>
+              <span class="platform-badge mono">${badge}${countLabel}</span>
             </div>
             <h3 style="margin:14px 0 8px">${p.name}</h3>
             <p>${p.desc}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
             <a href="${href}" class="btn btn-small btn-tint" download>${btnIco}<span>${p.cta}</span></a>
-            <span class="mono" style="font-size:12px;color:var(--muted)">${p.meta}</span>
+            <span class="mono" style="font-size:12px;color:var(--muted)">${resolved ? resolved.name : p.meta}</span>
           </div>
         </article>`;
     }).join("");
@@ -628,34 +628,45 @@
           if ($("statReleasesCount")) $("statReleasesCount").textContent = rels.length.toLocaleString();
           if ($("calNote")) $("calNote").textContent = `All-time downloads across ${rels.length} release${rels.length === 1 ? "" : "s"} · ${DATA.repo}`;
 
-          const latest = rels.find(r => !r.draft && !r.prerelease && (r.assets || []).length > 0) || rels[0];
+          const published = rels.filter(r => !r.draft && !r.prerelease && (r.assets || []).length > 0);
+          const latest = published[0] || rels[0];
           const latestAssets = latest.assets || [];
           const latestDownloads = latestAssets.reduce((s, a) => s + (a.download_count || 0), 0);
           if ($("statLatestTag")) $("statLatestTag").textContent = `Latest: ${latest.tag_name}`;
           if ($("statDownloadsLatest")) $("statDownloadsLatest").textContent = `${latest.tag_name}: ${latestDownloads.toLocaleString()} dl`;
-          const assetMap = {};
-          latestAssets.forEach(a => { assetMap[a.name] = a.browser_download_url; });
           if ($("heroVerBadge")) $("heroVerBadge").textContent = latest.tag_name;
+
+          // Resolve the newest uploaded matching asset per platform across all published releases
+          const findLatestAsset = (pred) => {
+            for (const rel of published) {
+              const hit = (rel.assets || []).find(a => a.state === "uploaded" && pred((a.name || "").toLowerCase()));
+              if (hit) return { tag: rel.tag_name, name: hit.name, url: hit.browser_download_url };
+            }
+            return null;
+          };
+          const platformAssets = {
+            android: findLatestAsset(n => n.endsWith("_arm64-v8a.apk") && !n.includes("tv-") && !n.includes("wear-"))
+              || findLatestAsset(n => n.endsWith(".apk") && !n.includes("tv-") && !n.includes("wear-")),
+            ios: findLatestAsset(n => n.endsWith(".ipa")),
+            mac: findLatestAsset(n => n.endsWith("-mac-arm64.dmg")) || findLatestAsset(n => n.endsWith(".dmg")),
+            windows: findLatestAsset(n => n.endsWith("-win-x64.exe")) || findLatestAsset(n => n.endsWith(".exe")),
+            linux: findLatestAsset(n => n.endsWith(".appimage")) || findLatestAsset(n => n.endsWith(".deb")),
+            tv: findLatestAsset(n => n.endsWith(".apk") && n.includes("tv-")),
+            wear: findLatestAsset(n => n.endsWith(".apk") && n.includes("wear-")),
+          };
 
           renderPlatformStatsBars(allAssets);
 
-          // Update every direct-download button on the page to the real asset URL
-          const findUrl = (pred) => (latestAssets.find(a => a.state === "uploaded" && pred((a.name || "").toLowerCase())) || {}).browser_download_url;
-          const apkUrl = findUrl(n => n.endsWith("_arm64-v8a.apk") && !n.includes("tv-") && !n.includes("wear-")) || findUrl(n => n.endsWith(".apk") && !n.includes("tv-") && !n.includes("wear-"));
-          const ipaUrl = findUrl(n => n.endsWith(".ipa"));
-          const macUrl = findUrl(n => n.endsWith("-mac-arm64.dmg")) || findUrl(n => n.endsWith(".dmg"));
-          const winUrl = findUrl(n => n.endsWith("-win-x64.exe")) || findUrl(n => n.endsWith(".exe"));
-          const linUrl = findUrl(n => n.endsWith(".appimage"));
           document.querySelectorAll("a[download]").forEach(el => {
             const href = (el.getAttribute("href") || "").toLowerCase();
-            if (href.includes("arm64-v8a.apk") && apkUrl) el.setAttribute("href", apkUrl);
-            else if (href.endsWith(".ipa") && ipaUrl) el.setAttribute("href", ipaUrl);
-            else if (href.includes("mac-arm64.dmg") && macUrl) el.setAttribute("href", macUrl);
-            else if (href.endsWith(".exe") && winUrl) el.setAttribute("href", winUrl);
-            else if (href.endsWith(".appimage") && linUrl) el.setAttribute("href", linUrl);
+            if (href.includes("arm64-v8a.apk") && platformAssets.android) el.setAttribute("href", platformAssets.android.url);
+            else if (href.endsWith(".ipa") && platformAssets.ios) el.setAttribute("href", platformAssets.ios.url);
+            else if (href.includes("mac-arm64.dmg") && platformAssets.mac) el.setAttribute("href", platformAssets.mac.url);
+            else if (href.endsWith(".exe") && platformAssets.windows) el.setAttribute("href", platformAssets.windows.url);
+            else if (href.endsWith(".appimage") && platformAssets.linux) el.setAttribute("href", platformAssets.linux.url);
           });
 
-          buildPlatforms(assetMap, latest.tag_name, latestAssets);
+          buildPlatforms(platformAssets, allAssets);
           renderReleases(rels.slice(0, 6).map((r, i) => ({
             tag: r.tag_name,
             name: r.name || r.tag_name,
@@ -795,7 +806,7 @@
     buildColourCrate();
     updateCrateCards(0);
     buildScreensRail();
-    buildPlatforms(null, DATA.version);
+    buildPlatforms(null, null);
     renderPlatformStatsBars([]);
     renderReleases(DATA.fallbackReleases);
     splitOutroWord();

@@ -49,12 +49,12 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 
 | Platform / Architecture | Asset Filename | Notes |
 | --- | --- | --- |
-| **Android (`arm64-v8a`)** | `WaveChord-v1.14.1_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
-| **Android (Universal)** | `WaveChord-v1.14.1.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
-| **Android (`armeabi-v7a`)** | `WaveChord-v1.14.1_armeabi-v7a.apk` | Older 32-bit Android phones |
-| **Android (`x86_64`)** | `WaveChord-v1.14.1_x86_64.apk` | Chromebooks, emulators & x86 tablets |
-| **Android TV** | `WaveChordTV-v1.14.1.apk` | Leanback TV interface |
-| **Wear OS** | `WaveChordWear-v1.14.1.apk` | Also bundled inside the Phone app Settings |
+| **Android (`arm64-v8a`)** | `WaveChord-v1.14.2_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
+| **Android (Universal)** | `WaveChord-v1.14.2.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
+| **Android (`armeabi-v7a`)** | `WaveChord-v1.14.2_armeabi-v7a.apk` | Older 32-bit Android phones |
+| **Android (`x86_64`)** | `WaveChord-v1.14.2_x86_64.apk` | Chromebooks, emulators & x86 tablets |
+| **Android TV** | `WaveChordTV-v1.14.2.apk` | Leanback TV interface |
+| **Wear OS** | `WaveChordWear-v1.14.2.apk` | Also bundled inside the Phone app Settings |
 | **iOS / iPadOS** | `WaveChord-1.14.1-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
 | **macOS (Apple Silicon)** | `WaveChord-1.14.1-mac-arm64.dmg` | M1/M2/M3/M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
 | **macOS (Intel)** | `WaveChord-1.14.1-mac-x64.dmg` | Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
