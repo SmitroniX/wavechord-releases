@@ -43,17 +43,19 @@
       pill.setAttribute('aria-label', pill.textContent);
       Object.assign(pill.style, {
         position: 'fixed',
-        top: '74px',
+        bottom: '16px',
         right: '16px',
         zIndex: '90',
-        padding: '5px 12px',
+        padding: '6px 12px',
         borderRadius: '999px',
         fontSize: '12px',
         fontWeight: '700',
         letterSpacing: '0.01em',
         color: '#fff',
-        background: season.accent,
-        boxShadow: '0 6px 20px rgba(0,0,0,0.22)',
+        background: 'rgba(18,18,22,0.82)',
+        backdropFilter: 'blur(10px)',
+        border: `1px solid ${season.accent}`,
+        boxShadow: '0 6px 20px rgba(0,0,0,0.28)',
         pointerEvents: 'none',
       });
       document.body.appendChild(pill);
