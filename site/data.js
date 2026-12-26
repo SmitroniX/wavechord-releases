@@ -156,7 +156,7 @@ window.WAVECHORD_DATA = {
       id: "android",
       name: "Android",
       badge: "v1.14.0 · APK",
-      desc: "Flagship mobile client with Lock Screen Player, Smart Track Buffering, Karaoke Vocals-Only Fallback, native C++ Oboe USB DAC, WaveChord Connect, 16 decks, and Floating Lyrics.",
+      desc: "Flagship mobile client with Remote Seasonal Themes, Lock Screen Player & Music Video, word-synced lyrics timing, Smart Track Buffering, native C++ Oboe USB DAC, WaveChord Connect, 16 decks, and Floating Lyrics.",
       cta: "Download APK (arm64-v8a)",
       file: "WaveChord-v1.14.0_arm64-v8a.apk",
       meta: "Universal, armeabi-v7a & x86_64 also attached"
@@ -221,8 +221,8 @@ window.WAVECHORD_DATA = {
     {
       tag: "v1.14.0",
       date: "Latest Release",
-      name: "Remote Seasonal Themes, Full Rebrand & OpenChord Ports",
-      notes: "Owner-pushed remote seasonal themes (Christmas active with snowfall & holiday accent), complete internal WaveChord rebrand across all 7 platforms and browser extensions, independent per-platform update checks, plus Android foreground Home sync, full shelf queueing, word-by-word Lock Screen lyrics timing, and Lock Screen music video for audio tracks.",
+      name: "Remote Seasonal Themes, Full Rebrand & Lock Screen Upgrades",
+      notes: "Live remote seasonal themes (Christmas active with snowfall & holiday palette), complete internal WaveChord rebrand across all platforms and browser extensions, independent per-platform update checks, plus Android foreground Home sync, full shelf queueing, word-by-word Lock Screen lyrics timing, and Lock Screen music video for audio tracks.",
       url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.14.0",
       latest: true
     },
