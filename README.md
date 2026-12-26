@@ -14,6 +14,7 @@ Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)*
 
 [![Official Website](https://img.shields.io/badge/Official_Website-WaveChord-D97706?style=for-the-badge&logo=googlechrome&logoColor=white)](https://smitronix.github.io/wavechord-releases/)
 [![Latest Release](https://img.shields.io/github/v/release/SmitroniX/wavechord-releases?style=for-the-badge&labelColor=0d1117)](https://github.com/SmitroniX/wavechord-releases/releases/latest)
+[![Listening Now](https://wavechord-api.smitronix.tech/api/stats/live/badge.svg)](https://smitronix.github.io/wavechord-releases/#activity)
 [![Downloads](https://img.shields.io/github/downloads/SmitroniX/wavechord-releases/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SmitroniX/wavechord-releases/releases)
 [![License](https://img.shields.io/badge/License-Proprietary_All_Rights_Reserved-1F2937?style=for-the-badge)](LICENSE)
 

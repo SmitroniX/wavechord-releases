@@ -530,7 +530,7 @@
     }).join("");
   }
 
-  const LIVE_STATS_URL = "https://api.bitchord.kushagrasingh.in/api/stats/live";
+  const LIVE_STATS_URL = "https://wavechord-api.smitronix.tech/api/stats/live";
 
   function renderPlatformStatsBars(allAssets) {
     const host = $("platformStatsBars");
@@ -568,7 +568,7 @@
       if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = `Android ${android} · PC ${pc} · Web ${web}`;
       if ($("statLiveMeta")) {
         const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
-        $("statLiveMeta").textContent = `Shared live network · updated ${ago}`;
+        $("statLiveMeta").textContent = `WaveChord live listeners · updated ${ago}`;
       }
     } catch (_) {
       /* Keep last good count or placeholder */
