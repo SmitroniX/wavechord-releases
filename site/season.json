@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "active": "christmas",
+  "accent": "#c81e32",
+  "accentDark": "#ff4d5a",
+  "secondary": "#1f7a4c",
+  "effect": "snow",
+  "greeting": "Merry Christmas",
+  "badge": "🎄",
+  "startsAt": "2026-12-01T00:00:00Z",
+  "endsAt": "2027-01-05T23:59:59Z"
+}
