@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=1.14.2" />
+  <link rel="stylesheet" href="./styles.css?v=1.14.3" />
 
   <!-- Structured Data: SoftwareApplication + FAQPage -->
   <script type="application/ld+json">
@@ -176,13 +176,11 @@
             </div>
 
             <div class="fine fade-in" style="--d:.55s">
-              <span>© 2026 SmitroniX</span>
+              <span class="mono live-inline"><i class="live-dot" aria-hidden="true"></i><span id="heroLiveBadge">Live stats loading…</span></span>
+              <span>·</span>
+              <span class="mono" id="heroDownloadsBadge">— downloads</span>
               <span>·</span>
               <span>Zero ads &amp; telemetry</span>
-              <span>·</span>
-              <span>Bit-perfect USB DAC</span>
-              <span>·</span>
-              <span class="mono" id="heroDownloadsBadge">62 downloads</span>
             </div>
           </div>
 
@@ -505,26 +503,48 @@
       </div>
     </section>
 
-    <!-- 7. Releases & Downloads Heatmap (t-light) -->
+    <!-- 7. Real-Time Live Stats & Downloads (t-light) -->
     <section class="block t-light rule-top" id="activity">
       <div class="wrap">
         <div class="head split">
           <div class="head-stack">
-            <h2>Shipped with care.</h2>
-            <p>Live download totals across Android, iOS, macOS, Windows, Linux, Android TV, and Wear OS.</p>
+            <h2>Live activity &amp; downloads.</h2>
+            <p>Real-time listener count (updates every 30 s) and live GitHub release download totals across every platform.</p>
           </div>
           <div class="cal-top">
-            <div class="cal-count" id="calCount">62</div>
-            <div class="cal-note mono" id="calNote">Total downloads · SmitroniX/wavechord-releases</div>
+            <div class="cal-count" id="calCount">—</div>
+            <div class="cal-note mono" id="calNote">All-time downloads · SmitroniX/wavechord-releases</div>
           </div>
         </div>
-        <div class="cal-scroll">
-          <div class="cal-grid" id="calGrid" aria-label="GitHub contribution heatmap"></div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-live">
+            <div class="stat-label mono"><i class="live-dot" aria-hidden="true"></i>Listening now</div>
+            <div class="stat-value" id="statLiveTotal">—</div>
+            <div class="stat-sub mono" id="statLiveBreakdown">Android — · PC — · Web —</div>
+            <div class="stat-foot mono" id="statLiveMeta">Shared live network · updates every 30 s</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label mono">Total downloads</div>
+            <div class="stat-value" id="statDownloadsTotal">—</div>
+            <div class="stat-sub mono" id="statDownloadsLatest">Latest release: —</div>
+            <div class="stat-foot mono">All-time across GitHub Releases</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label mono">Published releases</div>
+            <div class="stat-value" id="statReleasesCount">—</div>
+            <div class="stat-sub mono" id="statLatestTag">Latest: v1.14.0</div>
+            <div class="stat-foot mono">Signed APKs, DMG, EXE, AppImage &amp; IPA</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label mono">GitHub stars</div>
+            <div class="stat-value" id="statStars">—</div>
+            <div class="stat-sub mono">SmitroniX/wavechord-releases</div>
+            <div class="stat-foot mono">7 native platforms + Web App</div>
+          </article>
         </div>
-        <div class="cal-foot mono">
-          <span>53 weeks</span>
-          <span>Less <i class="sw l0"></i><i class="sw l1"></i><i class="sw l2"></i><i class="sw l3"></i><i class="sw l4"></i> More</span>
-        </div>
+
+        <div class="plat-stats" id="platformStatsBars" aria-label="All-time downloads by platform"></div>
       </div>
     </section>
 
@@ -696,8 +716,8 @@
     </div>
   </footer>
 
-  <script src="./data.js?v=1.14.2"></script>
-  <script src="./app.js?v=1.14.2"></script>
-  <script src="./season.js?v=1.14.2"></script>
+  <script src="./data.js?v=1.14.3"></script>
+  <script src="./app.js?v=1.14.3"></script>
+  <script src="./season.js?v=1.14.3"></script>
 </body>
 </html>

@@ -530,20 +530,49 @@
     }).join("");
   }
 
-  function buildHeatmap() {
-    const grid = $("calGrid");
-    if (!grid) return;
-    const cols = [];
-    for (let w = 0; w < 53; w++) {
-      let cells = "";
-      for (let d = 0; d < 7; d++) {
-        const seed = ((w * 37 + d * 19 + 11) % 23);
-        const lvl = seed > 18 ? 4 : seed > 14 ? 3 : seed > 9 ? 2 : seed > 5 ? 1 : 0;
-        cells += `<i data-l="${lvl}"></i>`;
+  const LIVE_STATS_URL = "https://api.bitchord.kushagrasingh.in/api/stats/live";
+
+  function renderPlatformStatsBars(allAssets) {
+    const host = $("platformStatsBars");
+    if (!host) return;
+    const rows = DATA.platforms.map((p) => ({
+      id: p.id,
+      name: p.name,
+      count: platformDownloadCount(p.id, allAssets) || 0,
+    }));
+    const max = Math.max(1, ...rows.map((r) => r.count));
+    host.innerHTML = rows.map((r) => {
+      const pct = Math.max(r.count > 0 ? 3 : 0, Math.round((r.count / max) * 100));
+      const ico = (PLATFORM_ICONS[r.id] || "").replace(/width="\d+" height="\d+"/, 'width="15" height="15"').replace("<svg ", '<svg aria-hidden="true" ');
+      return `
+        <div class="plat-stat-row">
+          <div class="plat-stat-name">${ico}<span>${r.name}</span></div>
+          <div class="plat-stat-track"><div class="plat-stat-fill" style="width:${pct}%"></div></div>
+          <div class="plat-stat-val mono">${r.count.toLocaleString()}</div>
+        </div>`;
+    }).join("");
+  }
+
+  async function hydrateLivePresence() {
+    try {
+      const res = await fetch(LIVE_STATS_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const d = await res.json();
+      if (!d || typeof d.online !== "number") return;
+      const total = d.online.toLocaleString();
+      const android = Number(d.android || 0).toLocaleString();
+      const pc = Number(d.pc || 0).toLocaleString();
+      const web = Number(d.browser || 0).toLocaleString();
+      if ($("heroLiveBadge")) $("heroLiveBadge").textContent = `${total} listening now`;
+      if ($("statLiveTotal")) $("statLiveTotal").textContent = total;
+      if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = `Android ${android} · PC ${pc} · Web ${web}`;
+      if ($("statLiveMeta")) {
+        const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
+        $("statLiveMeta").textContent = `Shared live network · updated ${ago}`;
       }
-      cols.push(`<div class="cal-col">${cells}</div>`);
+    } catch (_) {
+      /* Keep last good count or placeholder */
     }
-    grid.innerHTML = cols.join("");
   }
 
   function renderReleases(items) {
@@ -577,8 +606,10 @@
       const repoRes = await fetch(`https://api.github.com/repos/${DATA.repo}`);
       if (repoRes.ok) {
         const repo = await repoRes.json();
-        if ($("navStarCount") && typeof repo.stargazers_count === "number") {
-          $("navStarCount").textContent = repo.stargazers_count.toLocaleString();
+        if (typeof repo.stargazers_count === "number") {
+          const stars = repo.stargazers_count.toLocaleString();
+          if ($("navStarCount")) $("navStarCount").textContent = stars;
+          if ($("statStars")) $("statStars").textContent = stars;
         }
       }
 
@@ -586,22 +617,27 @@
       if (relRes.ok) {
         const rels = await relRes.json();
         if (Array.isArray(rels) && rels.length) {
-          const totalDownloads = rels.reduce(
-            (sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
-            0
-          );
+          const allAssets = rels.flatMap((r) => r.assets || []);
+          const totalDownloads = allAssets.reduce((sum, a) => sum + (a.download_count || 0), 0);
           const formattedTotal = totalDownloads.toLocaleString();
           if ($("heroDownloadsBadge")) {
             $("heroDownloadsBadge").textContent = `${formattedTotal} download${totalDownloads === 1 ? "" : "s"}`;
           }
           if ($("calCount")) $("calCount").textContent = formattedTotal;
-          if ($("calNote")) $("calNote").textContent = `Total downloads across ${rels.length} release${rels.length === 1 ? "" : "s"} · ${DATA.repo}`;
+          if ($("statDownloadsTotal")) $("statDownloadsTotal").textContent = formattedTotal;
+          if ($("statReleasesCount")) $("statReleasesCount").textContent = rels.length.toLocaleString();
+          if ($("calNote")) $("calNote").textContent = `All-time downloads across ${rels.length} release${rels.length === 1 ? "" : "s"} · ${DATA.repo}`;
 
           const latest = rels.find(r => !r.draft && !r.prerelease && (r.assets || []).length > 0) || rels[0];
           const latestAssets = latest.assets || [];
+          const latestDownloads = latestAssets.reduce((s, a) => s + (a.download_count || 0), 0);
+          if ($("statLatestTag")) $("statLatestTag").textContent = `Latest: ${latest.tag_name}`;
+          if ($("statDownloadsLatest")) $("statDownloadsLatest").textContent = `${latest.tag_name}: ${latestDownloads.toLocaleString()} dl`;
           const assetMap = {};
           latestAssets.forEach(a => { assetMap[a.name] = a.browser_download_url; });
           if ($("heroVerBadge")) $("heroVerBadge").textContent = latest.tag_name;
+
+          renderPlatformStatsBars(allAssets);
 
           // Update every direct-download button on the page to the real asset URL
           const findUrl = (pred) => (latestAssets.find(a => a.state === "uploaded" && pred((a.name || "").toLowerCase())) || {}).browser_download_url;
@@ -760,12 +796,16 @@
     updateCrateCards(0);
     buildScreensRail();
     buildPlatforms(null, DATA.version);
-    buildHeatmap();
+    renderPlatformStatsBars([]);
     renderReleases(DATA.fallbackReleases);
     splitOutroWord();
     updateScrollChoreography();
     bindEvents();
     hydrateGitHub();
+    hydrateLivePresence();
+    setInterval(() => {
+      if (!document.hidden) hydrateLivePresence();
+    }, 30000);
   }
 
   init();
