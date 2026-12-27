@@ -11,12 +11,12 @@
   "endsAt": "2027-01-05T23:59:59Z",
   "web": {
     "active": "newyear",
-    "accent": "#b47b12",
-    "accentDark": "#f6c453",
-    "secondary": "#38bdf8",
+    "accent": "#7a5e2b",
+    "accentDark": "#d8be8a",
+    "secondary": "#8f7a55",
     "effect": "sparkle",
     "greeting": "Happy New Year",
-    "badge": "🥂",
+    "badge": "",
     "startsAt": "2026-12-27T00:00:00Z",
     "endsAt": "2027-01-07T23:59:59Z"
   }
