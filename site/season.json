@@ -1,17 +1,4 @@
 {
   "version": 2,
-  "active": "newyear",
-  "accent": "#735a30",
-  "accentDark": "#d4be96",
-  "secondary": "#8c7b60",
-  "effect": "sparkle",
-  "greeting": "Happy New Year",
-  "badge": "",
-  "headline": "New Year 2027",
-  "subheadline": "Crafted for midnight listening.",
-  "editionTag": "EDITION · 2027",
-  "countdownTarget": "2027-01-01T00:00:00Z",
-  "arrivedLabel": "Welcome to 2027",
-  "startsAt": "2026-12-27T00:00:00Z",
-  "endsAt": "2027-01-07T23:59:59Z"
+  "active": "none"
 }
