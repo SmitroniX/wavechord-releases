@@ -1,4 +1,15 @@
 {
   "version": 2,
-  "active": "none"
+  "active": "none",
+  "android": {
+    "active": "newyear",
+    "effect": "fireworks",
+    "accent": "#735a30",
+    "accentDark": "#d4be96",
+    "secondary": "#c59b57",
+    "greeting": "Happy New Year 2027",
+    "badge": "HAPPY NEW YEAR 2027",
+    "pillStyle": "metallic",
+    "uiTrim": true
+  }
 }
