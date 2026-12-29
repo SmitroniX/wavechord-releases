@@ -20,12 +20,16 @@
     if (raw.startsAt && !Number.isNaN(Date.parse(raw.startsAt)) && now < Date.parse(raw.startsAt)) return null;
     if (raw.endsAt && !Number.isNaN(Date.parse(raw.endsAt)) && now > Date.parse(raw.endsAt)) return null;
     const p = PRESETS[id] || {};
+    const accent = (raw.palette && hexRe.test(raw.palette.accent || '')) ? raw.palette.accent : (hexRe.test(raw.accent || '') ? raw.accent : (p.accent || '#E5483A'));
+    const secondary = (raw.palette && hexRe.test(raw.palette.secondary || '')) ? raw.palette.secondary : (hexRe.test(raw.secondary || '') ? raw.secondary : (p.secondary || p.accent || '#E5483A'));
     return {
       id,
-      accent: hexRe.test(raw.accent || '') ? raw.accent : (p.accent || '#E5483A'),
-      secondary: hexRe.test(raw.secondary || '') ? raw.secondary : (p.secondary || p.accent || '#E5483A'),
+      accent,
+      secondary,
       effect: raw.effect || p.effect || 'none',
-      greeting: typeof raw.greeting === 'string' ? raw.greeting.trim() : (p.greeting || ''),
+      greeting: typeof raw.greeting === 'string' && raw.greeting.trim()
+        ? raw.greeting.trim()
+        : (typeof raw.headline === 'string' && raw.headline.trim() ? raw.headline.trim() : (p.greeting || '')),
       badge: typeof raw.badge === 'string' ? raw.badge.trim() : (p.badge || ''),
     };
   }

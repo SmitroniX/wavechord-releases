@@ -8,7 +8,7 @@
 
 ### Hi-Res YouTube Music Client, Desktop Player & Tactile Hardware Decks
 
-Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)**, **macOS**, **Windows**, **Linux**, **Android TV**, **Wear OS**, and **Web** — featuring **Remote Seasonal Themes**, **Lock Screen Player & Music Video**, **Smart Track Buffering**, **bit-perfect USB DAC** output, the **Audio Lab DSP/EQ** studio, **16 decks**, **10-style Automix**, and **Karaoke ONNX**.
+Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)**, **macOS**, **Windows**, **Linux**, **Samsung Smart TV (Tizen)**, **Android TV**, **Wear OS**, and **Web** — featuring **WaveChord Accounts & Public Profiles**, **QR & Code Device Sign-In**, **Google Drive & Cloud Backup**, **Animated Replay ’26**, **Apple-style AutoMix**, **Remote Seasonal Themes v2**, **bit-perfect USB DAC** output, **Audio Lab DSP/EQ**, **16 decks**, and **Karaoke ONNX**.
 
 <br/>
 
@@ -49,23 +49,24 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 
 | Platform / Architecture | Asset Filename | Notes |
 | --- | --- | --- |
-| **Android (`arm64-v8a`)** | `WaveChord-v1.14.2_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
-| **Android (Universal)** | `WaveChord-v1.14.2.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
-| **Android (`armeabi-v7a`)** | `WaveChord-v1.14.2_armeabi-v7a.apk` | Older 32-bit Android phones |
-| **Android (`x86_64`)** | `WaveChord-v1.14.2_x86_64.apk` | Chromebooks, emulators & x86 tablets |
-| **Android TV** | `WaveChordTV-v1.14.2.apk` | Leanback TV interface |
-| **Wear OS** | `WaveChordWear-v1.14.2.apk` | Also bundled inside the Phone app Settings |
-| **iOS / iPadOS** | `WaveChord-1.14.1-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
-| **macOS (Apple Silicon)** | `WaveChord-1.14.1-mac-arm64.dmg` | M1/M2/M3/M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
-| **macOS (Intel)** | `WaveChord-1.14.1-mac-x64.dmg` | Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
-| **Windows (`x64`)** | `WaveChord-1.14.1-win-x64.exe` | NSIS installer with WASAPI Exclusive Bit-Perfect audio |
-| **Linux (AppImage)** | `WaveChord-1.14.1-linux-x86_64.AppImage` | Portable universal Linux build |
-| **Linux (Debian / Ubuntu)** | `WaveChord-1.14.1-linux-amd64.deb` | `.deb` package installer |
+| **Android (`arm64-v8a`)** | `WaveChord-v1.15.0_arm64-v8a.apk` | Recommended for modern Android phones & tablets |
+| **Android (Universal)** | `WaveChord-v1.15.0.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
+| **Android (`armeabi-v7a`)** | `WaveChord-v1.15.0_armeabi-v7a.apk` | Older 32-bit Android phones |
+| **Android (`x86_64`)** | `WaveChord-v1.15.0_x86_64.apk` | Chromebooks, emulators & x86 tablets |
+| **Android TV** | `WaveChordTV-v1.15.0.apk` | Leanback TV interface with QR & code sign-in |
+| **Samsung Smart TV (Tizen)** | `WaveChord-1.15.0-tizen.wgt` | Tizen 5.5+ Smart TV widget (`sdb install`) |
+| **Wear OS** | `WaveChordWear-v1.15.0.apk` | Also bundled inside the Phone app Settings |
+| **iOS / iPadOS** | `WaveChord-1.15.0-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
+| **macOS (Apple Silicon)** | `WaveChord-1.15.0-mac-arm64.dmg` | M1/M2/M3/M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **macOS (Intel)** | `WaveChord-1.15.0-mac-x64.dmg` | Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **Windows (`x64`)** | `WaveChord-1.15.0-win-x64.exe` | NSIS installer with WASAPI Exclusive Bit-Perfect audio |
+| **Linux (AppImage)** | `WaveChord-1.15.0-linux-x86_64.AppImage` | Portable universal Linux build |
+| **Linux (Debian / Ubuntu)** | `WaveChord-1.15.0-linux-amd64.deb` | `.deb` package installer |
 | **Web App** | [`wavechord.smitronix.tech`](https://wavechord.smitronix.tech) | Browser player + `wavechord-extension-*` (Chrome & Firefox) |
 | **Automix & Karaoke ONNX Models** | `model_*.onnx` | Downloaded on demand by the app for Automix & Karaoke |
 | **Checksums** | `SHA256SUMS.txt` | SHA-256 verification checksums for every release file |
 
-> On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository independently per platform. **v1.14.1 Holiday Edition:** Santa-cap logo + dedicated backend (`wavechord-api.smitronix.tech`) + Listen Together opened to up to 500 listeners per room. **Note:** update Android/Wear, PC, and Mac/iOS together so WaveChord Connect pairing (`wavechord-connect/v1`) and Wear OS capabilities stay matched.
+> On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository independently per platform. **v1.15.0:** WaveChord Accounts & `@handle` public profiles, instant QR & 8-char code device sign-in, Google Drive folder & Cloud backup, animated Replay ’26, Apple-style AutoMix (smooth tempo glide & vocal carving), Remote Seasonal Themes v2, and new Samsung Tizen Smart TV (`.wgt`) support.
 
 ---
 
