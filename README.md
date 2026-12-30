@@ -8,7 +8,7 @@
 
 ### Hi-Res YouTube Music Client, Desktop Player & Tactile Hardware Decks
 
-Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)**, **macOS**, **Windows**, **Linux**, **Samsung Smart TV (Tizen)**, **Android TV**, **Wear OS**, and **Web** — featuring **WaveChord Accounts & Public Profiles**, **QR & Code Device Sign-In**, **Google Drive & Cloud Backup**, **Animated Replay ’26**, **Apple-style AutoMix**, **Remote Seasonal Themes v2**, **bit-perfect USB DAC** output, **Audio Lab DSP/EQ**, **16 decks**, and **Karaoke ONNX**.
+Ad-free, lossless Hi-Res music streaming for **Android**, **iPhone & iPad (iOS)**, **macOS**, **Windows**, **Linux**, **Samsung Smart TV (Tizen)**, **Android TV**, **Wear OS**, and **Web** — featuring **Google Drive & Local Backup**, **Apple-style AutoMix**, **Remote Seasonal Themes v2**, **bit-perfect USB DAC** output, **Audio Lab DSP/EQ**, **16 decks**, and **Karaoke ONNX**.
 
 <br/>
 
@@ -53,7 +53,7 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 | **Android (Universal)** | `WaveChord-v1.15.1.apk` | Works on all Android ABIs (`arm64`, `armv7`, `x86_64`) |
 | **Android (`armeabi-v7a`)** | `WaveChord-v1.15.1_armeabi-v7a.apk` | Older 32-bit Android phones |
 | **Android (`x86_64`)** | `WaveChord-v1.15.1_x86_64.apk` | Chromebooks, emulators & x86 tablets |
-| **Android TV** | `WaveChordTV-v1.15.1.apk` | Leanback TV interface with QR & code sign-in |
+| **Android TV** | `WaveChordTV-v1.15.1.apk` | Leanback TV interface with D-pad navigation |
 | **Samsung Smart TV (Tizen)** | `WaveChord-1.15.1-tizen.wgt` | Tizen 5.5+ Smart TV widget (`sdb install`) |
 | **Wear OS** | `WaveChordWear-v1.15.1.apk` | Also bundled inside the Phone app Settings |
 | **iOS / iPadOS** | `WaveChord-1.15.1-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
@@ -66,7 +66,7 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 | **Automix & Karaoke ONNX Models** | `model_*.onnx` | Downloaded on demand by the app for Automix & Karaoke |
 | **Checksums** | `SHA256SUMS.txt` | SHA-256 verification checksums for every release file |
 
-> On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository independently per platform. **v1.15.1:** WaveChord Accounts & `@handle` public profiles, instant QR & 8-char code device sign-in, Google Drive folder & Cloud backup, animated Replay ’26, Apple-style AutoMix (smooth tempo glide & vocal carving), Remote Seasonal Themes v2, and new Samsung Tizen Smart TV (`.wgt`) support.
+> On Android, enable **"Install unknown apps"** when sideloading. In-app auto-updates check this repository independently per platform. **v1.15.1:** Google Drive folder & local backup, Apple-style AutoMix (smooth tempo glide & vocal carving), Remote Seasonal Themes v2, and new Samsung Tizen Smart TV (`.wgt`) support.
 
 ---
 
