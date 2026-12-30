@@ -1,10 +1,10 @@
-/* WaveChord v1.15.1 Showcase Data — Cover-Driven Adaptive Theme System */
+/* WaveChord v1.15.2 Showcase Data — Cover-Driven Adaptive Theme System */
 
 window.WAVECHORD_DATA = {
   repo: "SmitroniX/wavechord-releases",
-  version: "v1.15.1",
+  version: "v1.15.2",
   siteUrl: "https://smitronix.github.io/wavechord-releases/",
-  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.1/",
+  releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.2/",
 
   tracks: [
     {
@@ -155,84 +155,84 @@ window.WAVECHORD_DATA = {
     {
       id: "android",
       name: "Android",
-      badge: "v1.15.1 · APK",
+      badge: "v1.15.2 · APK",
       desc: "Flagship mobile client with Google Drive folder backup, S-curve AutoMix, Remote Seasonal Themes v2, native C++ Oboe USB DAC, and 16 decks.",
       cta: "Download APK (arm64-v8a)",
-      file: "WaveChord-v1.15.1_arm64-v8a.apk",
+      file: "WaveChord-v1.15.2_arm64-v8a.apk",
       meta: "Universal, armeabi-v7a & x86_64 also attached"
     },
     {
       id: "ios",
       name: "iPhone & iPad (iOS)",
-      badge: "v1.15.1 · IPA",
+      badge: "v1.15.2 · IPA",
       desc: "Native Swift iOS/iPadOS shell with Google Drive & local backup, Apple-style AutoMix, and background audio.",
       cta: "Download iOS IPA",
-      file: "WaveChord-1.15.1-ios.ipa",
+      file: "WaveChord-1.15.2-ios.ipa",
       meta: "AltStore · SideStore · Sideloadly · TrollStore"
     },
     {
       id: "mac",
       name: "macOS",
-      badge: "v1.15.1 · DMG",
+      badge: "v1.15.2 · DMG",
       desc: "Dedicated Electron desktop player for Apple Silicon (M1–M4) and Intel Macs with Apple-style AutoMix (tempo glide & vocal carving) and Google Drive & local backup.",
       cta: "Download DMG (Apple Silicon)",
-      file: "WaveChord-1.15.1-mac-arm64.dmg",
+      file: "WaveChord-1.15.2-mac-arm64.dmg",
       meta: "Intel macOS .dmg also attached"
     },
     {
       id: "windows",
       name: "Windows",
-      badge: "v1.15.1 · EXE",
+      badge: "v1.15.2 · EXE",
       desc: "Windows x64 installer with native WASAPI Exclusive Bit-Perfect audio, Apple-style AutoMix, Google Drive & local backup, and Karaoke ONNX.",
       cta: "Download Windows .exe",
-      file: "WaveChord-1.15.1-win-x64.exe",
-      meta: "WaveChord-1.15.1-win-x64.exe"
+      file: "WaveChord-1.15.2-win-x64.exe",
+      meta: "WaveChord-1.15.2-win-x64.exe"
     },
     {
       id: "linux",
       name: "Linux",
-      badge: "v1.15.1 · AppImage / DEB",
+      badge: "v1.15.2 · AppImage / DEB",
       desc: "Desktop player for Linux x86_64 with Apple-style AutoMix, Google Drive & local backup, and WaveChord Connect discovery.",
       cta: "Download AppImage",
-      file: "WaveChord-1.15.1-linux-x86_64.AppImage",
+      file: "WaveChord-1.15.2-linux-x86_64.AppImage",
       meta: "Debian/Ubuntu .deb also attached"
     },
     {
       id: "tizen",
       name: "Samsung Smart TV (Tizen)",
-      badge: "v1.15.1 · WGT",
+      badge: "v1.15.2 · WGT",
       desc: "Ten-foot Samsung Tizen Smart TV app (Tizen 5.0+) with 2D spatial remote D-pad focus, hardware media & Return keys, and standalone playback.",
       cta: "Download Tizen .wgt",
-      file: "WaveChord-1.15.1-tizen.wgt",
+      file: "WaveChord-1.15.2-tizen.wgt",
       meta: "Sideload via Tizen Studio sdb install"
     },
     {
       id: "tv",
       name: "Android TV & Google TV",
-      badge: "v1.15.1 · Leanback",
+      badge: "v1.15.2 · Leanback",
       desc: "Ten-foot living room Leanback interface with full D-pad navigation, remote control, and word-synced stage lyrics.",
       cta: "Download TV APK",
-      file: "WaveChordTV-v1.15.1.apk",
-      meta: "WaveChordTV-v1.15.1.apk"
+      file: "WaveChordTV-v1.15.2.apk",
+      meta: "WaveChordTV-v1.15.2.apk"
     },
     {
       id: "wear",
       name: "Wear OS",
-      badge: "v1.15.1 · Watch",
+      badge: "v1.15.2 · Watch",
       desc: "Standalone & phone-synced watch companion to control your queue, likes, and playback straight from your wrist.",
       cta: "Download Wear APK",
-      file: "WaveChordWear-v1.15.1.apk",
+      file: "WaveChordWear-v1.15.2.apk",
       meta: "Also bundled inside Phone app Settings"
     }
   ],
 
   fallbackReleases: [
     {
-      tag: "v1.15.1",
+      tag: "v1.15.2",
       date: "Latest Release",
-      name: "WaveChord v1.15.1: AutoMix, Remote Themes & Samsung Tizen TV",
-      notes: "Google Drive & local backup, Apple-style AutoMix (tempo glide, dynamic vocal carving, loudness staging), Remote Seasonal Themes v2, clean Settings layout, and Samsung Tizen Smart TV (.wgt) support.",
-      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.1",
+      name: "WaveChord v1.15.2: Google Sign-In Fix, Upgraded Replay & Tizen TV",
+      notes: "Fixed YouTube Music Google sign-in on Android (direct ServiceLogin without broken AccountPicker/weblogin loop), upgraded Android Replay with a champagne-gold vinyl hero card, streamlined navigation across all platforms, friendly Drive OAuth error guidance, physics-based seasonal fireworks, AutoMix, and Samsung Tizen Smart TV (.wgt) support.",
+      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.2",
       latest: true
     },
 
