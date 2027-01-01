@@ -164,47 +164,52 @@ window.WAVECHORD_DATA = {
     {
       id: "ios",
       name: "iPhone & iPad (iOS)",
-      badge: "v1.15.3 · Native IPA",
-      desc: "100% native SwiftUI app matching Android — liquid-glass bottom pill, 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, upgraded Replay, Listen Together, and offline downloads. Zero web wrapper.",
+      badge: "v1.15.4 · Native IPA",
+      desc: "100% native SwiftUI app matching Android — liquid-glass bottom pill, 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, upgraded Replay, Listen Together, and offline downloads. Official AltStore/SideStore source available for 1-tap free Apple ID installs.",
       cta: "Download iOS IPA",
-      file: "WaveChord-1.15.3-ios.ipa",
-      meta: "AltStore · SideStore · Sideloadly · TrollStore"
+      file: "WaveChord-1.15.4-ios.ipa",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/",
+      meta: "ldid-signed · SideStore · AltStore · Sideloadly · TrollStore"
     },
     {
       id: "mac",
       name: "macOS",
-      badge: "v1.15.3 · Native DMG",
-      desc: "100% native SwiftUI desktop app (3.8 MB, no Electron!) for Apple Silicon (M1–M4) and Intel Macs with menu bar controls, 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, Replay, and Listen Together.",
+      badge: "v1.15.4 · Signed DMG",
+      desc: "100% native SwiftUI desktop app (3.8 MB, no Electron!) for Apple Silicon (M1–M4) and Intel Macs, signed with persistent SmitroniX Root CA identity so permissions persist across updates.",
       cta: "Download DMG (Apple Silicon)",
-      file: "WaveChord-1.15.3-mac-arm64.dmg",
-      meta: "Intel macOS .dmg also attached"
+      file: "WaveChord-1.15.4-mac-arm64.dmg",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/",
+      meta: "Intel macOS .dmg & SmitroniX Root CA available"
     },
     {
       id: "windows",
       name: "Windows",
-      badge: "v1.15.2 · EXE",
-      desc: "Windows x64 installer with native WASAPI Exclusive Bit-Perfect audio, Apple-style AutoMix, Google Drive & local backup, and Karaoke ONNX.",
+      badge: "v1.15.4 · Signed EXE",
+      desc: "Windows x64 installer Authenticode-signed by SmitroniX (DigiCert RFC 3161 timestamped) with native WASAPI Exclusive Bit-Perfect audio, Apple-style AutoMix, Google Drive & local backup, and Karaoke ONNX.",
       cta: "Download Windows .exe",
-      file: "WaveChord-1.15.2-win-x64.exe",
-      meta: "WaveChord-1.15.2-win-x64.exe"
+      file: "WaveChord-1.15.4-win-x64.exe",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/",
+      meta: "Authenticode-signed · WaveChord-1.15.4-win-x64.exe"
     },
     {
       id: "linux",
       name: "Linux",
-      badge: "v1.15.2 · AppImage / DEB",
+      badge: "v1.15.4 · AppImage / DEB",
       desc: "Desktop player for Linux x86_64 with Apple-style AutoMix, Google Drive & local backup, and WaveChord Connect discovery.",
       cta: "Download AppImage",
-      file: "WaveChord-1.15.2-linux-x86_64.AppImage",
+      file: "WaveChord-1.15.4-linux-x86_64.AppImage",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/",
       meta: "Debian/Ubuntu .deb also attached"
     },
     {
       id: "tizen",
       name: "Samsung Smart TV (Tizen)",
-      badge: "v1.15.2 · WGT",
-      desc: "Ten-foot Samsung Tizen Smart TV app (Tizen 5.0+) with 2D spatial remote D-pad focus, hardware media & Return keys, and standalone playback.",
+      badge: "v1.15.4 · Signed WGT",
+      desc: "Ten-foot Samsung Tizen Smart TV app (Tizen 5.0+) pre-signed with the official Tizen SDK Developer/Distributor W3C DigSig chain for direct sdb install with zero PC re-signing.",
       cta: "Download Tizen .wgt",
-      file: "WaveChord-1.15.2-tizen.wgt",
-      meta: "Sideload via Tizen Studio sdb install"
+      file: "WaveChord-1.15.4-tizen.wgt",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/",
+      meta: "Pre-signed Tizen SDK chain · sdb install"
     },
     {
       id: "tv",
@@ -227,6 +232,14 @@ window.WAVECHORD_DATA = {
   ],
 
   fallbackReleases: [
+    {
+      tag: "v1.15.4",
+      date: "Signed Release",
+      name: "WaveChord v1.15.4 — Free Code Signing (Apple, Windows & Tizen TV)",
+      notes: "Added persistent SmitroniX Root CA code signing for macOS DMGs and Windows EXE (DigiCert RFC 3161 timestamped), official W3C DigSig Tizen SDK Developer/Distributor chain for Samsung Smart TV (.wgt), ldid-signed iOS IPA with official SideStore/AltStore source, and Linux AppImage/DEB.",
+      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.4",
+      latest: false
+    },
     {
       tag: "v1.15.3",
       date: "Apple Native",

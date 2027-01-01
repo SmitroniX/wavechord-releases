@@ -1,0 +1,64 @@
+{
+  "name": "WaveChord Official Source",
+  "subtitle": "Hi-Res native SwiftUI music player by SmitroniX",
+  "description": "Official AltStore & SideStore source for WaveChord on iPhone & iPad (iOS 17+). Sideload and auto-refresh free every 7 days with your personal Apple ID — zero paid developer account required.",
+  "iconURL": "https://smitronix.github.io/wavechord-releases/assets/logo.png",
+  "website": "https://smitronix.github.io/wavechord-releases/",
+  "tintColor": "#D97706",
+  "featuredApps": [
+    "com.smitronix.wavechord.ios"
+  ],
+  "apps": [
+    {
+      "name": "WaveChord",
+      "bundleIdentifier": "com.smitronix.wavechord.ios",
+      "developerName": "Asmit Jogdand (SmitroniX)",
+      "subtitle": "100% native SwiftUI Hi-Res music player",
+      "localizedDescription": "Ad-free, lossless Hi-Res music streaming built 100% natively in Swift & SwiftUI for iPhone and iPad (iOS 17+). Features liquid-glass navigation, 17 player layouts & OpenDeck hardware decks, dual-AVPlayer S-curve AutoMix crossfade, synced lyrics, upgraded Replay, Listen Together, offline downloads, and direct YouTube Music sign-in. Zero web wrapper.",
+      "iconURL": "https://smitronix.github.io/wavechord-releases/assets/logo.png",
+      "tintColor": "#D97706",
+      "category": "music",
+      "screenshots": [
+        "https://smitronix.github.io/wavechord-releases/assets/banner.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.15.4",
+          "buildVersion": "62",
+          "date": "2027-01-01",
+          "localizedDescription": "ldid-signed native SwiftUI IPA for AltStore, SideStore, Sideloadly & TrollStore, paired with the official WaveChord AltStore/SideStore source for 1-tap free Apple ID installs and auto-refresh.",
+          "downloadURL": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.4/WaveChord-1.15.4-ios.ipa",
+          "size": 3352000,
+          "sha256": "792cbe9d53eef0324b67aca3d1906019af4de9c677acac1ccffe5487113644d9",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.15.3",
+          "buildVersion": "61",
+          "date": "2027-01-01",
+          "localizedDescription": "Initial 100% native SwiftUI release matching Android — zero web wrapper.",
+          "downloadURL": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.3/WaveChord-1.15.3-ios.ipa",
+          "size": 3510000,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "get-task-allow"
+        ],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "WaveChord v1.15.4 — Free Signing & Official SideStore/AltStore Source",
+      "identifier": "wavechord-v1-15-4-signing",
+      "caption": "Add this source once in SideStore or AltStore to install and auto-refresh WaveChord on iPhone & iPad for free.",
+      "date": "2027-01-01",
+      "tintColor": "#D97706",
+      "notify": true,
+      "url": "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.4"
+    }
+  ]
+}
