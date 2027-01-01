@@ -23,6 +23,16 @@
       ],
       "versions": [
         {
+          "version": "1.15.6",
+          "buildVersion": "64",
+          "date": "2027-01-01",
+          "localizedDescription": "Fixed top-bar Settings gear icon so tapping it always opens Settings instead of Google sign-in.",
+          "downloadURL": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.6/WaveChord-1.15.6-ios.ipa",
+          "size": 3515830,
+          "sha256": "10e062b82c1b948430627317eea66393c6cd62d04180e9cf76b63447cc8bd0bf",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.15.5",
           "buildVersion": "63",
           "date": "2027-01-01",

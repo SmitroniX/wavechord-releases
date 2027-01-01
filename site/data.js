@@ -164,21 +164,21 @@ window.WAVECHORD_DATA = {
     {
       id: "ios",
       name: "iPhone & iPad (iOS)",
-      badge: "v1.15.5 · Native IPA",
+      badge: "v1.15.6 · Native IPA",
       desc: "100% native SwiftUI app matching Android — clean fanned card deck with transport pill, REPLAY'26 top bar, Radio tab, JioSaavn AAC 320 fallback playback, S-curve AutoMix, synced lyrics, 17 player layouts, and full Settings & Diagnostics.",
       cta: "Download iOS IPA",
-      file: "WaveChord-1.15.5-ios.ipa",
-      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.5/",
+      file: "WaveChord-1.15.6-ios.ipa",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.6/",
       meta: "ldid-signed · SideStore · AltStore · Sideloadly · TrollStore"
     },
     {
       id: "mac",
       name: "macOS",
-      badge: "v1.15.5 · Signed DMG",
+      badge: "v1.15.6 · Signed DMG",
       desc: "100% native SwiftUI desktop app (3.9 MB, no Electron!) for Apple Silicon (M1–M4) and Intel Macs with JioSaavn AAC 320 fallback, full Settings & Diagnostics, signed with persistent SmitroniX Root CA identity.",
       cta: "Download DMG (Apple Silicon)",
-      file: "WaveChord-1.15.5-mac-arm64.dmg",
-      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.5/",
+      file: "WaveChord-1.15.6-mac-arm64.dmg",
+      releaseBase: "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.6/",
       meta: "Intel macOS .dmg & SmitroniX Root CA available"
     },
     {
