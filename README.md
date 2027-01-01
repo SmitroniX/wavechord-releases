@@ -56,9 +56,9 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 | **Android TV** | `WaveChordTV-v1.15.2.apk` | Leanback TV interface with D-pad navigation |
 | **Samsung Smart TV (Tizen)** | `WaveChord-1.15.4-tizen.wgt` | Pre-signed Tizen SDK Developer/Distributor chain (`sdb install`, Tizen 5.0+) |
 | **Wear OS** | `WaveChordWear-v1.15.2.apk` | Also bundled inside the Phone app Settings |
-| **iOS / iPadOS** | `WaveChord-1.15.4-ios.ipa` | 100% native SwiftUI app (ldid-signed) · [SideStore](sidestore://source?url=https://smitronix.github.io/wavechord-releases/altstore-source.json) / [AltStore](altstore://source?url=https://smitronix.github.io/wavechord-releases/altstore-source.json) source |
-| **macOS (Apple Silicon)** | `WaveChord-1.15.4-mac-arm64.dmg` | Signed native SwiftUI app for M1–M4 Macs ([Root CA](https://smitronix.github.io/wavechord-releases/certs/SmitroniX-Root-CA.cer) optional trust; `xattr -cr` if Gatekeeper warns) |
-| **macOS (Intel)** | `WaveChord-1.15.4-mac-x64.dmg` | Signed native SwiftUI app for Intel Macs ([Root CA](https://smitronix.github.io/wavechord-releases/certs/SmitroniX-Root-CA.cer) optional trust; `xattr -cr` if Gatekeeper warns) |
+| **iOS / iPadOS** | `WaveChord-1.15.5-ios.ipa` | 100% native SwiftUI app (Android-matched UI, JioSaavn AAC 320 fallback, ldid-signed) · [SideStore](sidestore://source?url=https://smitronix.github.io/wavechord-releases/altstore-source.json) / [AltStore](altstore://source?url=https://smitronix.github.io/wavechord-releases/altstore-source.json) source |
+| **macOS (Apple Silicon)** | `WaveChord-1.15.5-mac-arm64.dmg` | Signed native SwiftUI app for M1–M4 Macs ([Root CA](https://smitronix.github.io/wavechord-releases/certs/SmitroniX-Root-CA.cer) optional trust; `xattr -cr` if Gatekeeper warns) |
+| **macOS (Intel)** | `WaveChord-1.15.5-mac-x64.dmg` | Signed native SwiftUI app for Intel Macs ([Root CA](https://smitronix.github.io/wavechord-releases/certs/SmitroniX-Root-CA.cer) optional trust; `xattr -cr` if Gatekeeper warns) |
 | **Windows (`x64`)** | `WaveChord-1.15.4-win-x64.exe` | Authenticode-signed NSIS installer (DigiCert RFC 3161 timestamped) with WASAPI Exclusive audio |
 | **Linux (AppImage)** | `WaveChord-1.15.4-linux-x86_64.AppImage` | Portable universal Linux build |
 | **Linux (Debian / Ubuntu)** | `WaveChord-1.15.4-linux-amd64.deb` | `.deb` package installer |

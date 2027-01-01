@@ -23,6 +23,16 @@
       ],
       "versions": [
         {
+          "version": "1.15.5",
+          "buildVersion": "63",
+          "date": "2027-01-01",
+          "localizedDescription": "Fixed playback with native JioSaavn AAC 320 fallback + AVPlayer failure recovery, rebuilt Home/Top Bar/Fanned Deck/Radio Tab Bar to match Android, and expanded Settings (Sources health probe, Audio Quality, Customise Studio, Speed/Normalize, ListenBrainz, Diagnostics Log).",
+          "downloadURL": "https://github.com/SmitroniX/wavechord-releases/releases/download/v1.15.5/WaveChord-1.15.5-ios.ipa",
+          "size": 3514859,
+          "sha256": "fba9d0bcc0efea0865c2e2b75fd166849a9424173e799e4a752029883ac35c0b",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.15.4",
           "buildVersion": "62",
           "date": "2027-01-01",
@@ -51,6 +61,15 @@
     }
   ],
   "news": [
+    {
+      "title": "WaveChord v1.15.5 — Playback Fix, Android-Matched UI & Full Settings",
+      "identifier": "wavechord-v1-15-5-parity",
+      "caption": "Adds JioSaavn AAC 320 automatic fallback, clean Android-style fanned card deck & REPLAY'26 top bar, Radio tab, and full Settings & Diagnostics.",
+      "date": "2027-01-01",
+      "tintColor": "#D97706",
+      "notify": true,
+      "url": "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.5"
+    },
     {
       "title": "WaveChord v1.15.4 — Free Signing & Official SideStore/AltStore Source",
       "identifier": "wavechord-v1-15-4-signing",
