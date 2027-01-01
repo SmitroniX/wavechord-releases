@@ -56,9 +56,9 @@ Grab the latest signed installers, portable archives, and APKs from [**Releases*
 | **Android TV** | `WaveChordTV-v1.15.2.apk` | Leanback TV interface with D-pad navigation |
 | **Samsung Smart TV (Tizen)** | `WaveChord-1.15.2-tizen.wgt` | Tizen 5.5+ Smart TV widget (`sdb install`) |
 | **Wear OS** | `WaveChordWear-v1.15.2.apk` | Also bundled inside the Phone app Settings |
-| **iOS / iPadOS** | `WaveChord-1.15.2-ios.ipa` | Sideload with AltStore, SideStore, Sideloadly, or TrollStore |
-| **macOS (Apple Silicon)** | `WaveChord-1.15.2-mac-arm64.dmg` | M1/M2/M3/M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
-| **macOS (Intel)** | `WaveChord-1.15.2-mac-x64.dmg` | Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **iOS / iPadOS** | `WaveChord-1.15.3-ios.ipa` | 100% native SwiftUI app (no web wrapper) · AltStore / SideStore / Sideloadly / TrollStore |
+| **macOS (Apple Silicon)** | `WaveChord-1.15.3-mac-arm64.dmg` | 100% native SwiftUI app for M1–M4 Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
+| **macOS (Intel)** | `WaveChord-1.15.3-mac-x64.dmg` | 100% native SwiftUI app for Intel Macs (run `xattr -cr /Applications/WaveChord.app` if warned) |
 | **Windows (`x64`)** | `WaveChord-1.15.2-win-x64.exe` | NSIS installer with WASAPI Exclusive Bit-Perfect audio |
 | **Linux (AppImage)** | `WaveChord-1.15.2-linux-x86_64.AppImage` | Portable universal Linux build |
 | **Linux (Debian / Ubuntu)** | `WaveChord-1.15.2-linux-amd64.deb` | `.deb` package installer |

@@ -164,19 +164,19 @@ window.WAVECHORD_DATA = {
     {
       id: "ios",
       name: "iPhone & iPad (iOS)",
-      badge: "v1.15.2 · IPA",
-      desc: "Native Swift iOS/iPadOS shell with Google Drive & local backup, Apple-style AutoMix, and background audio.",
+      badge: "v1.15.3 · Native IPA",
+      desc: "100% native SwiftUI app matching Android — liquid-glass bottom pill, 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, upgraded Replay, Listen Together, and offline downloads. Zero web wrapper.",
       cta: "Download iOS IPA",
-      file: "WaveChord-1.15.2-ios.ipa",
+      file: "WaveChord-1.15.3-ios.ipa",
       meta: "AltStore · SideStore · Sideloadly · TrollStore"
     },
     {
       id: "mac",
       name: "macOS",
-      badge: "v1.15.2 · DMG",
-      desc: "Dedicated Electron desktop player for Apple Silicon (M1–M4) and Intel Macs with Apple-style AutoMix (tempo glide & vocal carving) and Google Drive & local backup.",
+      badge: "v1.15.3 · Native DMG",
+      desc: "100% native SwiftUI desktop app (3.8 MB, no Electron!) for Apple Silicon (M1–M4) and Intel Macs with menu bar controls, 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, Replay, and Listen Together.",
       cta: "Download DMG (Apple Silicon)",
-      file: "WaveChord-1.15.2-mac-arm64.dmg",
+      file: "WaveChord-1.15.3-mac-arm64.dmg",
       meta: "Intel macOS .dmg also attached"
     },
     {
@@ -227,6 +227,14 @@ window.WAVECHORD_DATA = {
   ],
 
   fallbackReleases: [
+    {
+      tag: "v1.15.3",
+      date: "Apple Native",
+      name: "WaveChord Apple Native v1.15.3 (iOS, iPadOS & macOS)",
+      notes: "Replaced the web/Electron wrapper with a 100% native SwiftUI multiplatform app (~3.5 MB!) matching Android — liquid-glass navigation, 3D fanned card deck, all 17 player layouts & OpenDeck hardware decks, S-curve AutoMix, synced lyrics, upgraded Replay, Listen Together, and direct ServiceLogin auth.",
+      url: "https://github.com/SmitroniX/wavechord-releases/releases/tag/v1.15.3",
+      latest: false
+    },
     {
       tag: "v1.15.2",
       date: "Latest Release",
