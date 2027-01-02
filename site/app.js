@@ -533,6 +533,48 @@
   }
 
   const LIVE_STATS_URL = "https://wavechord-api.smitronix.tech/api/stats/live";
+  const LIVE_STREAM_URL = "https://wavechord-api.smitronix.tech/api/stats/live/stream";
+  const ANALYTICS_URL = "https://wavechord-api.smitronix.tech/api/stats/analytics";
+  let liveStream = null;
+  let lastAnalyticsMeta = "";
+
+  function renderLivePresenceData(d) {
+    if (!d || typeof d.online !== "number") return;
+    const total = d.online.toLocaleString();
+    const android = Number(d.android || 0);
+    const ios = Number(d.ios || 0);
+    const pc = Number(d.pc || 0);
+    const tv = Number(d.tv || 0) + Number(d.tizen || 0);
+    const web = Number(d.browser || 0);
+    const parts = [`Android ${android.toLocaleString()}`];
+    parts.push(`iOS ${ios.toLocaleString()}`);
+    parts.push(`PC ${pc.toLocaleString()}`);
+    if (tv > 0) parts.push(`TV ${tv.toLocaleString()}`);
+    parts.push(`Web ${web.toLocaleString()}`);
+    if ($("heroLiveBadge")) $("heroLiveBadge").textContent = `${total} listening now`;
+    if ($("statLiveTotal")) $("statLiveTotal").textContent = total;
+    if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = parts.join(" · ");
+    if ($("statLiveMeta")) {
+      const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "just now";
+      $("statLiveMeta").textContent = lastAnalyticsMeta
+        ? `${lastAnalyticsMeta} · live ${ago}`
+        : `Real-time listeners · updated ${ago}`;
+    }
+  }
+
+  async function refreshAnalyticsSummary() {
+    try {
+      const res = await fetch(ANALYTICS_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const a = await res.json();
+      if (a && typeof a.dauTotal === "number" && a.botFilterActive) {
+        lastAnalyticsMeta = `${a.dauTotal.toLocaleString()} today · ${Number(a.mauTotal || 0).toLocaleString()} this month (bots filtered)`;
+        if (a.online && typeof a.online.online === "number") renderLivePresenceData(a.online);
+      }
+    } catch (_) {
+      /* optional enrichment */
+    }
+  }
 
   function renderPlatformStatsBars(allAssets) {
     const host = $("platformStatsBars");
@@ -558,29 +600,32 @@
   async function hydrateLivePresence() {
     try {
       const res = await fetch(LIVE_STATS_URL, { cache: "no-store" });
-      if (!res.ok) return;
-      const d = await res.json();
-      if (!d || typeof d.online !== "number") return;
-      const total = d.online.toLocaleString();
-      const android = Number(d.android || 0);
-      const ios = Number(d.ios || 0);
-      const pc = Number(d.pc || 0);
-      const tv = Number(d.tv || 0) + Number(d.tizen || 0);
-      const web = Number(d.browser || 0);
-      const parts = [`Android ${android.toLocaleString()}`];
-      if (ios > 0) parts.push(`iOS ${ios.toLocaleString()}`);
-      parts.push(`PC ${pc.toLocaleString()}`);
-      if (tv > 0) parts.push(`TV ${tv.toLocaleString()}`);
-      parts.push(`Web ${web.toLocaleString()}`);
-      if ($("heroLiveBadge")) $("heroLiveBadge").textContent = `${total} listening now`;
-      if ($("statLiveTotal")) $("statLiveTotal").textContent = total;
-      if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = parts.join(" · ");
-      if ($("statLiveMeta")) {
-        const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
-        $("statLiveMeta").textContent = `WaveChord live listeners · updated ${ago}`;
+      if (res.ok) {
+        const d = await res.json();
+        renderLivePresenceData(d);
       }
     } catch (_) {
       /* Keep last good count or placeholder */
+    }
+    void refreshAnalyticsSummary();
+
+    if (typeof EventSource !== "undefined" && !liveStream) {
+      try {
+        liveStream = new EventSource(LIVE_STREAM_URL);
+        liveStream.onmessage = (ev) => {
+          try {
+            renderLivePresenceData(JSON.parse(ev.data));
+          } catch (_) {}
+        };
+        liveStream.onerror = () => {
+          if (liveStream) {
+            liveStream.close();
+            liveStream = null;
+          }
+        };
+      } catch (_) {
+        liveStream = null;
+      }
     }
   }
 
