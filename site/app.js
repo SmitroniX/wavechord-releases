@@ -581,6 +581,15 @@
         const filterTag = a.botFilterActive ? " · bots filtered" : "";
         $("statMonthlyMeta").textContent = `${dau} today · ${wau} this week${filterTag}`;
       }
+      if (typeof a.totalListenMinutes === "number") {
+        const mins = Number(a.totalListenMinutes || 0);
+        if ($("statMinutesTotal")) $("statMinutesTotal").textContent = `${mins.toLocaleString()} min`;
+        if ($("statMinutesBreakdown")) $("statMinutesBreakdown").textContent = formatPlatformBreakdown(a.listenMinutesByPlatform);
+        if ($("statMinutesMeta")) {
+          const hrs = (mins / 60).toFixed(mins >= 600 ? 0 : 1);
+          $("statMinutesMeta").textContent = `${hrs} hrs total · active sessions only · bots filtered`;
+        }
+      }
       if (a.online && typeof a.online.online === "number") renderLivePresenceData(a.online);
     } catch (_) {
       /* optional enrichment */
