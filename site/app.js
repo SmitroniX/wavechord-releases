@@ -536,33 +536,34 @@
   const LIVE_STREAM_URL = "https://wavechord-api.smitronix.tech/api/stats/live/stream";
   const ANALYTICS_URL = "https://wavechord-api.smitronix.tech/api/stats/analytics";
   let liveStream = null;
-  let lastAnalyticsMeta = "";
 
-  function renderLivePresenceData(d) {
-    if (!d || typeof d.online !== "number") return;
-    const total = d.online.toLocaleString();
-    const android = Number(d.android || 0);
-    const ios = Number(d.ios || 0);
-    const pc = Number(d.pc || 0);
-    const tv = Number(d.tv || 0);
-    const tizen = Number(d.tizen || 0);
-    const web = Number(d.browser || 0);
-    const parts = [
+  function formatPlatformBreakdown(map) {
+    const src = map || {};
+    const android = Number(src.android || 0);
+    const ios = Number(src.ios || 0);
+    const pc = Number(src.pc || 0);
+    const tv = Number(src.tv || 0);
+    const tizen = Number(src.tizen || 0);
+    const web = Number(src.browser || 0);
+    return [
       `Android ${android.toLocaleString()}`,
       `iOS ${ios.toLocaleString()}`,
       `PC ${pc.toLocaleString()}`,
       `TV ${tv.toLocaleString()}`,
       `Tizen ${tizen.toLocaleString()}`,
       `Web ${web.toLocaleString()}`,
-    ];
+    ].join(" · ");
+  }
+
+  function renderLivePresenceData(d) {
+    if (!d || typeof d.online !== "number") return;
+    const total = d.online.toLocaleString();
     if ($("heroLiveBadge")) $("heroLiveBadge").textContent = `${total} listening now`;
     if ($("statLiveTotal")) $("statLiveTotal").textContent = total;
-    if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = parts.join(" · ");
+    if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = formatPlatformBreakdown(d);
     if ($("statLiveMeta")) {
       const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "just now";
-      $("statLiveMeta").textContent = lastAnalyticsMeta
-        ? `${lastAnalyticsMeta} · live ${ago}`
-        : `Real-time listeners · updated ${ago}`;
+      $("statLiveMeta").textContent = `Real-time listeners · SSE updated ${ago}`;
     }
   }
 
@@ -571,10 +572,16 @@
       const res = await fetch(ANALYTICS_URL, { cache: "no-store" });
       if (!res.ok) return;
       const a = await res.json();
-      if (a && typeof a.dauTotal === "number" && a.botFilterActive) {
-        lastAnalyticsMeta = `${a.dauTotal.toLocaleString()} today · ${Number(a.mauTotal || 0).toLocaleString()} this month (bots filtered)`;
-        if (a.online && typeof a.online.online === "number") renderLivePresenceData(a.online);
+      if (!a || typeof a.mauTotal !== "number") return;
+      if ($("statMonthlyTotal")) $("statMonthlyTotal").textContent = Number(a.mauTotal || 0).toLocaleString();
+      if ($("statMonthlyBreakdown")) $("statMonthlyBreakdown").textContent = formatPlatformBreakdown(a.mau);
+      if ($("statMonthlyMeta")) {
+        const dau = Number(a.dauTotal || 0).toLocaleString();
+        const wau = Number(a.wauTotal || 0).toLocaleString();
+        const filterTag = a.botFilterActive ? " · bots filtered" : "";
+        $("statMonthlyMeta").textContent = `${dau} today · ${wau} this week${filterTag}`;
       }
+      if (a.online && typeof a.online.online === "number") renderLivePresenceData(a.online);
     } catch (_) {
       /* optional enrichment */
     }
