@@ -544,13 +544,17 @@
     const android = Number(d.android || 0);
     const ios = Number(d.ios || 0);
     const pc = Number(d.pc || 0);
-    const tv = Number(d.tv || 0) + Number(d.tizen || 0);
+    const tv = Number(d.tv || 0);
+    const tizen = Number(d.tizen || 0);
     const web = Number(d.browser || 0);
-    const parts = [`Android ${android.toLocaleString()}`];
-    parts.push(`iOS ${ios.toLocaleString()}`);
-    parts.push(`PC ${pc.toLocaleString()}`);
-    if (tv > 0) parts.push(`TV ${tv.toLocaleString()}`);
-    parts.push(`Web ${web.toLocaleString()}`);
+    const parts = [
+      `Android ${android.toLocaleString()}`,
+      `iOS ${ios.toLocaleString()}`,
+      `PC ${pc.toLocaleString()}`,
+      `TV ${tv.toLocaleString()}`,
+      `Tizen ${tizen.toLocaleString()}`,
+      `Web ${web.toLocaleString()}`,
+    ];
     if ($("heroLiveBadge")) $("heroLiveBadge").textContent = `${total} listening now`;
     if ($("statLiveTotal")) $("statLiveTotal").textContent = total;
     if ($("statLiveBreakdown")) $("statLiveBreakdown").textContent = parts.join(" · ");
